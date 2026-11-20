@@ -96,7 +96,7 @@ fun LauncherBlock(ui: DeviceUi, actions: DeviceActions) {
             dismissButton = { TextButton(onClick = { needsUpdate = null }) { Text(stringResource(R.string.screen_cancel)) } },
         )
     }
-    val terminal = s.string(K.ASPECT) == "windows" || s.string(K.ASPECT) == "console"
+    val terminal = s.string(K.ASPECT) in listOf("terminal", "windows", "console")
     if (terminal && K.PALETTE in s.keys) {
         Choices(stringResource(R.string.launcher_palette), K.PALETTE_CHOICES, s.string(K.PALETTE), idle, label = { it }) {
             actions.launcherChoice(K.PALETTE, it)
@@ -158,11 +158,20 @@ fun LauncherBlock(ui: DeviceUi, actions: DeviceActions) {
             },
         ) { actions.launcherChoice(K.ORBIT_TONE, it) }
     }
+    ToneChoices(s, K.CRT_TONE, "crt", K.CRT_TONE_CHOICES, idle, actions) {
+        when (it) { "amber" -> R.string.launcher_tone_amber; "ice" -> R.string.launcher_tone_ice; else -> R.string.launcher_tone_green }
+    }
+    ToneChoices(s, K.PULSE_TONE, "pulse", K.PULSE_TONE_CHOICES, idle, actions) {
+        when (it) { "pearl" -> R.string.launcher_tone_pearl; "aurora" -> R.string.launcher_tone_aurora; else -> R.string.launcher_tone_night_blue }
+    }
+    ToneChoices(s, K.TACTICAL_TONE, "tactical", K.TACTICAL_TONE_CHOICES, idle, actions) {
+        if (it == "storm") R.string.launcher_tone_storm else R.string.launcher_tone_night
+    }
     // As the launcher's own settings: each look shows only its choices. The apps style and the wallpapers are
     // Nothing's; apps per row, rows under the dock and the dock's background belong to the looks with a grid.
     val look = s.string(K.ASPECT) ?: "nothing"
     val nothing = look == "nothing"
-    val grid = look in listOf("nothing", "windows", "orbit")
+    val grid = look in listOf("nothing", "terminal", "windows", "orbit")
     if (nothing) Choices(
         stringResource(R.string.launcher_apps_style),
         K.TILE_CHOICES, s.string(K.TILES), idle,
@@ -206,7 +215,7 @@ fun LauncherBlock(ui: DeviceUi, actions: DeviceActions) {
         Switch(checked = s.bool(K.ANIMATIONS) != false, onCheckedChange = { actions.launcherChoice(K.ANIMATIONS, it) }, enabled = idle)
     }
     DockEditor(s, ui.apps, idle, actions.launcherDock)
-    if ("font_file" in s.effective && !terminal && s.string(K.ASPECT) !in listOf("cyberpunk", "dune", "legend", "orbit")) FontPicker(s.fontName, idle, actions.launcherFont)
+    if ("font_file" in s.effective && !terminal && s.string(K.ASPECT) !in listOf("cyberpunk", "dune", "legend", "orbit", "crt", "pulse", "tactical")) FontPicker(s.fontName, idle, actions.launcherFont)
     if (nothing) s.wallpaperImages?.let { WallpaperOptions(s, it, idle, actions) }
     PreviewRow(ui.tvPreview, idle, actions)
     CopiesRow(ui.launcherCopies, idle, actions)
@@ -232,10 +241,26 @@ private fun <T> Choices(
     }
 }
 
+/** The tones of [look] under [key], when the TV is in it and its launcher knows the key. */
+@Composable
+private fun ToneChoices(
+    s: app.tellyscope.data.LauncherSettings, key: String, look: String, values: List<String>, idle: Boolean,
+    actions: DeviceActions, label: (String) -> Int,
+) {
+    if (s.string(K.ASPECT) != look || key !in s.keys) return
+    Choices(stringResource(R.string.launcher_tone), values, s.string(key), idle, label = { stringResource(label(it)) }) {
+        actions.launcherChoice(key, it)
+    }
+}
+
 /** A look's name as the launcher calls it; an unknown one (a newer launcher) by its key. */
 @Composable
 private fun aspectName(key: String): String = when (key) {
     "nothing" -> "Nothing"
+    "terminal" -> "Terminal"
+    "crt" -> "CRT"
+    "pulse" -> "Pulse"
+    "tactical" -> "Tactical"
     "windows" -> stringResource(R.string.launcher_aspect_windows)
     "console" -> stringResource(R.string.launcher_aspect_console)
     "cyberpunk" -> "Cyberpunk"

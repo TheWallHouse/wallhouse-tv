@@ -53,10 +53,16 @@ data class LauncherSettings(
         const val DUNE_TONE = "dune_tone"
         const val LEGEND_TONE = "legend_tone"
         const val ORBIT_TONE = "orbit_tone"
-        /** WallHouse Launcher's looks, offered even before the TV's launcher has them. */
-        val ASPECT_CHOICES = listOf("nothing", "windows", "console", "cyberpunk", "dune", "legend", "orbit")
-        /** The terminal looks' palettes, as the launcher names them. */
-        val PALETTE_CHOICES = listOf("tokyo-night", "catppuccin", "gruvbox", "nord")
+        const val CRT_TONE = "crt_tone"
+        const val PULSE_TONE = "pulse_tone"
+        const val TACTICAL_TONE = "tactical_tone"
+        /**
+         * WallHouse Launcher's looks, offered even before the TV's launcher has them. Terminal took the place of the two
+         * terminal looks ("windows" and "console"), which an older launcher still lists itself.
+         */
+        val ASPECT_CHOICES = listOf("nothing", "terminal", "cyberpunk", "dune", "legend", "orbit", "crt", "pulse", "tactical")
+        /** The terminal looks' palettes, as the launcher names them (an older launcher had "catppuccin" for "green"). */
+        val PALETTE_CHOICES = listOf("tokyo-night", "green", "gruvbox", "nord")
         /** Cyberpunk's neon colours, as the launcher names them. */
         val TONE_CHOICES = listOf("yellow", "pink", "cyan")
         /** Dune's skies, as the launcher names them. */
@@ -65,6 +71,10 @@ data class LauncherSettings(
         val LEGEND_TONE_CHOICES = listOf("parchment", "night", "embers")
         /** Orbit's skies, as the launcher names them. */
         val ORBIT_TONE_CHOICES = listOf("night", "sunrise", "mars")
+        /** CRT's phosphors, Pulse's skies and Tactical's weathers, as the launcher names them. */
+        val CRT_TONE_CHOICES = listOf("green", "amber", "ice")
+        val PULSE_TONE_CHOICES = listOf("night", "pearl", "aurora")
+        val TACTICAL_TONE_CHOICES = listOf("night", "storm")
 
         /** Launcher languages: "" follows the TV. Each is named in its own language ([app.tellyscope.data.AppLanguage.name]). */
         val LOCALE_CHOICES = listOf("", "es-ES", "en-US", "gl")

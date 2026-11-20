@@ -1229,6 +1229,13 @@
     <string name="launcher_aspect_orbit">Órbita</string>
     <string name="launcher_tone_sunrise">Amencer</string>
     <string name="launcher_tone_mars">Marte</string>
+    <string name="launcher_tone_green">Verde</string>
+    <string name="launcher_tone_amber">Ámbar</string>
+    <string name="launcher_tone_ice">Branco frío</string>
+    <string name="launcher_tone_pearl">Nácar</string>
+    <string name="launcher_tone_aurora">Aurora</string>
+    <string name="launcher_tone_night_blue">Azul noite</string>
+    <string name="launcher_tone_storm">Treboada</string>
     <string name="launcher_language">Idioma</string>
     <string name="launcher_language_tv">Coma a TV</string>
     <string name="home_err_already">xa é a pantalla de inicio</string>
