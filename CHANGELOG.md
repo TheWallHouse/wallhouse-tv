@@ -12,6 +12,11 @@ until this file has a section for its version.
 
 ## Unreleased
 
+## 1.0.3 — 2026-12-08
+
+- **New:** Four launcher looks: Terminal, CRT, Pulse and Tactical, with their tones. [#4](../../pull/4)
+- **Improved:** Terminal · Windows and Terminal · Console are one Terminal look now; your choice moves to it. [#4](../../pull/4)
+
 ## 1.0.2 — 2026-11-18
 
 - **New:** Customize offers the remote and input settings CleanYourTV's report gives this TV. [#3](../../pull/3)
