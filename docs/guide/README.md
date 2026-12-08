@@ -1,7 +1,7 @@
 # Guide: WallHouse Launcher on your TV, from your phone
 
 With **WallHouse TV** you replace your Android TV or Google TV home screen with **WallHouse Launcher**: no ads, no
-network, seven looks. No computer: everything happens over Wi-Fi from an Android phone, and it can all be undone.
+network, nine looks. No computer: everything happens over Wi-Fi from an Android phone, and it can all be undone.
 
 Screenshots from a Vestel Cosmos (Android TV 11) and a Xiaomi phone. Menu names change from TV to TV; the steps
 don't.
@@ -95,7 +95,7 @@ Done: the phone says it is the home screen…
 
 ## 6. Make it yours
 
-In **Customize**, pick one of the seven looks and its tone, a custom message after the greeting, the apps per row,
+In **Customize**, pick one of the nine looks and its tone, a custom message after the greeting, the apps per row,
 the dock and more. The TV changes at once. (On the TV itself: a long press on Settings opens Launcher settings.)
 
 <img src="18-customize.jpg" width="300" alt="Customize: look, tone and custom message">
