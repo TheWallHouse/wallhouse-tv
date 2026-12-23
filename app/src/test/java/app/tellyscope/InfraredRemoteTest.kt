@@ -127,6 +127,22 @@ class InfraredRemoteTest {
         assertEquals(Copy.INFRARED_FAILED, vm.notice.value)
     }
 
+    @Test fun aTvAddedAsARemoteOnlyOpensAndTakesKeysAsLight() = with(test) {
+        val none = object : DeviceSource by FakeDeviceSource(FakeDeviceSource.Scenario.Empty, clock = { 0L }) {
+            val added = mutableListOf<Device>()
+            override suspend fun known() = added.toList()
+            override suspend fun addInfraredTv(remote: String) =
+                Device("infrared:1", ScanHit("", 0, ScanKind.Classic, null, null), DeviceState.Offline, null, null, null, null, brand = "Vestel").also { added += it }
+        }
+        vm = TellyscopeViewModel(none, clock = { 0L }, emitter = { lit += it })
+        runCurrent()
+        vm.addInfraredTv("vestel")
+        runCurrent()
+        assertEquals("infrared:1", vm.state.value.selectedId)
+        assertTrue(press(RemoteKey.OK))
+        assertEquals(listOf(IrProtocol.RC5.signal(1, 0x35)), lit)
+    }
+
     @Test fun aKeyTheTvsRemoteLacksIsNotSent() {
         start(OneTv(DeviceState.Offline, brand = "Telefunken"))
         assertFalse(press(RemoteKey.PLAY_PAUSE))

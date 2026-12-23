@@ -1319,6 +1319,9 @@
     <string name="scan_same_wifi">Keep your phone and TV on the same Wi-Fi.</string>
     <string name="scan_add_by_ip">Add by IP address</string>
     <string name="scan_cant_find">Can\'t find your TV?</string>
+    <string name="scan_remote_only">Remote only, by infrared</string>
+    <string name="scan_remote_only_text">No Wi-Fi and no debugging: this phone\'s infrared emitter stands in for the TV\'s remote. Pick who makes your TV.</string>
+    <string name="scan_remote_only_also">Also %1$s</string>
     <string name="scan_rescan">Rescan</string>
     <string name="scan_none_yet_in">No TV yet. Looking again in %1$d s</string>
     <!-- A TV with no network name -->

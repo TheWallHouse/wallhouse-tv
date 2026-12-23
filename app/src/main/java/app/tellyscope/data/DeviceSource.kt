@@ -60,6 +60,12 @@ interface DeviceSource {
     /** Stop reconnecting to a TV and drop it from the remembered list. */
     suspend fun forget(deviceId: String)
 
+    /**
+     * Remembers a TV known only by the remote it takes, [remote] being a [BundledRemote]'s name: nothing connects
+     * to it, and it is offline for good. Null where this source keeps no such TVs, or ships no such remote.
+     */
+    suspend fun addInfraredTv(remote: String): Device? = null
+
     /** Fast-tier stats. Completes when the device goes offline. */
     fun live(deviceId: String): Flow<Snapshot>
 

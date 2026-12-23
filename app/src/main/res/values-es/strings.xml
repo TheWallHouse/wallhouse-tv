@@ -1109,6 +1109,9 @@
     <string name="scan_same_wifi">Mantén el teléfono y la TV en la misma red Wi-Fi.</string>
     <string name="scan_add_by_ip">Añadir por dirección IP</string>
     <string name="scan_cant_find">¿No encuentras tu TV?</string>
+    <string name="scan_remote_only">Solo mando, por infrarrojos</string>
+    <string name="scan_remote_only_text">Sin Wi-Fi ni depuración: el emisor de infrarrojos del móvil hace de mando de la TV. Elige quién fabrica tu TV.</string>
+    <string name="scan_remote_only_also">También %1$s</string>
     <string name="scan_rescan">Volver a buscar</string>
     <string name="scan_none_yet_in">Aún no hay ninguna TV. Se volverá a buscar en %1$d s</string>
     <string name="scan_android_device">Dispositivo Android</string>

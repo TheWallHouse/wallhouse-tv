@@ -22,13 +22,18 @@ fun irEmitter(context: Context): IrEmitter? {
     return IrEmitter { withContext(Dispatchers.IO) { manager.transmit(it.carrierHz, it.pattern.toIntArray()) } }
 }
 
-/** The names on TVs that Vestel builds: they all take Vestel's remote. */
-private val VESTEL = setOf("vestel", "telefunken", "finlux", "digihome", "bush", "techwood")
+/** A remote the app ships as `remotes/<name>.ir`, and the names on the TVs that take it: first whoever builds them. */
+data class BundledRemote(val name: String, val brands: List<String>)
+
+val BUNDLED_REMOTES = listOf(
+    BundledRemote("vestel", listOf("Vestel", "Telefunken", "Finlux", "Digihome", "Bush", "Techwood")),
+)
 
 /** The remote this app ships for [device]'s maker, by its name for [app.tellyscope.ir.IrRemote.bundled]; null when it ships none. */
 fun irRemoteName(device: Device): String? {
     val makers = listOfNotNull(device.brand, device.manufacturer, device.lastKnown?.brand, device.lastKnown?.manufacturer)
-    return "vestel".takeIf { makers.any { it.trim().lowercase() in VESTEL } }
+        .map { it.trim().lowercase() }
+    return BUNDLED_REMOTES.firstOrNull { remote -> remote.brands.any { it.lowercase() in makers } }?.name
 }
 
 /** The button of a TV's own remote that does what this key does, or null where remotes have none. */

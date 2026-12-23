@@ -861,6 +861,15 @@ class TellyscopeViewModel(
         }
     }
 
+    /** The scan screen's remote-only choice: a TV that takes [remote] joins the list with no connection, and opens. */
+    fun addInfraredTv(remote: String) {
+        viewModelScope.launch {
+            val tv = source.addInfraredTv(remote) ?: return@launch
+            _state.update { it.copy(devices = source.known()) }
+            select(tv.id)
+        }
+    }
+
     fun query(q: String) = _state.update { it.copy(query = q) }
 
     /** First tap on an action button: show what it will do. */
