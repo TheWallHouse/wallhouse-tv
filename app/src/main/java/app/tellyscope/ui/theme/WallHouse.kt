@@ -5,8 +5,10 @@ package app.tellyscope.ui.theme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
+import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -170,3 +172,8 @@ fun titled(text: String): AnnotatedString {
 
 /** What a [titled] text is to a screen reader, and to a test: [text] as written, without the dot. */
 fun Modifier.spoken(text: String) = clearAndSetSemantics { this.text = AnnotatedString(text) }
+
+/** A screen's title: [titled] to the eye, [spoken] as written. */
+@Composable
+fun TitleText(text: String, modifier: Modifier = Modifier, style: TextStyle = LocalTextStyle.current) =
+    Text(titled(text), modifier.spoken(text), style = style)

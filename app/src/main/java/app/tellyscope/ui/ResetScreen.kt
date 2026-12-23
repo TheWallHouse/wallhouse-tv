@@ -68,6 +68,7 @@ import app.tellyscope.data.ResetPlan
 import app.tellyscope.data.ResetProgress
 import app.tellyscope.data.UiText
 import app.tellyscope.data.resolve
+import app.tellyscope.ui.theme.TitleText
 
 /** What Reset TV's screen can do, for MainActivity to wire to the view model. */
 data class ResetActions(
@@ -93,7 +94,7 @@ fun ResetScreen(state: UiState, actions: ResetActions) {
             TopAppBar(
                 title = {
                     Column {
-                        Text(Copy.RESET_TV.resolve())
+                        TitleText(Copy.RESET_TV.resolve())
                         Text(name(device), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },

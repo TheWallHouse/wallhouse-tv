@@ -85,6 +85,7 @@ import androidx.compose.ui.res.stringResource
 import app.tellyscope.R
 import app.tellyscope.data.UiText
 import app.tellyscope.data.resolve
+import app.tellyscope.ui.theme.TitleText
 
 /** What the Who has access screen and the warning can do. */
 data class AccessActions(
@@ -299,7 +300,7 @@ fun AccessScreen(state: UiState, actions: AccessActions, snackbar: SnackbarHostS
             TopAppBar(
                 title = {
                     Column {
-                        Text(if (flow) Copy.REMOVE_TITLE.resolve() else Copy.WHO_HAS_ACCESS.resolve())
+                        TitleText(if (flow) Copy.REMOVE_TITLE.resolve() else Copy.WHO_HAS_ACCESS.resolve())
                         Text(name(device), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },

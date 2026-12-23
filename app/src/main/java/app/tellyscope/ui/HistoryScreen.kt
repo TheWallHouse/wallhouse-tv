@@ -57,6 +57,7 @@ import app.tellyscope.data.Action
 import app.tellyscope.data.HistoryBook
 import app.tellyscope.data.HistoryEntry
 import app.tellyscope.data.resolve
+import app.tellyscope.ui.theme.TitleText
 
 /**
  * Every change Tellyscope made on the TV, newest first, each with its Undo, and Restore everything
@@ -79,7 +80,7 @@ fun HistoryScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text(Copy.HISTORY.resolve())
+                        TitleText(Copy.HISTORY.resolve())
                         Text(name(device), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },

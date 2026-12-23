@@ -94,6 +94,7 @@ import app.tellyscope.data.InstallWarning
 import app.tellyscope.data.installWarnings
 import app.tellyscope.data.resolve
 import app.tellyscope.ui.theme.SmallNumber
+import app.tellyscope.ui.theme.TitleText
 
 /** The Play Store's package: a TV without it gets no card and no Tweaks row, unless it runs Fire OS ([fireInstall]). */
 const val PLAY_STORE = "com.android.vending"
@@ -229,7 +230,7 @@ fun LauncherScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
+                    TitleText(
                         when {
                             flow.fireOs -> Copy.INSTALL_PROJECTIVY
                             flow.step == LauncherFlow.Step.Pick -> Copy.CHOOSE_HOME

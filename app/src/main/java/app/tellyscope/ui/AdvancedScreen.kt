@@ -58,6 +58,7 @@ import app.tellyscope.data.Snapshot
 import app.tellyscope.data.resolve
 import app.tellyscope.ui.theme.SmallNumber
 import app.tellyscope.ui.theme.StatNumber
+import app.tellyscope.ui.theme.TitleText
 
 /**
  * Everything with a number in it, kept off the TV's page: the full stats, CPU and RAM by app,
@@ -86,7 +87,7 @@ fun AdvancedScreen(
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             TopAppBar(
-                title = { Text(Copy.ADVANCED_MONITOR.resolve()) },
+                title = { TitleText(Copy.ADVANCED_MONITOR.resolve()) },
                 navigationIcon = {
                     IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.advanced_back)) }
                 },

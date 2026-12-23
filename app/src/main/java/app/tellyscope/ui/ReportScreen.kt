@@ -67,6 +67,7 @@ import app.tellyscope.R
 import app.tellyscope.adb.Report
 import app.tellyscope.adb.Reports
 import app.tellyscope.data.resolve
+import app.tellyscope.ui.theme.TitleText
 
 /**
  * Report a problem, or Help add this TV: what the TV said about itself, the form's dropdowns, what
@@ -102,7 +103,7 @@ fun ReportScreen(r: ReportUi, onOpened: (Report) -> Unit, close: () -> Unit) {
             TopAppBar(
                 title = {
                     Column {
-                        Text(stringResource(if (newTv) R.string.report_title_new_tv else R.string.report_title_problem))
+                        TitleText(stringResource(if (newTv) R.string.report_title_new_tv else R.string.report_title_problem))
                         Text(
                             stringResource(if (newTv) R.string.report_subtitle_new_tv else R.string.report_subtitle_problem),
                             style = MaterialTheme.typography.bodyMedium,
@@ -191,7 +192,7 @@ fun AddRestScreen(posted: Report, back: () -> Unit, done: () -> Unit) {
             TopAppBar(
                 title = {
                     Column {
-                        Text(stringResource(R.string.report_add_rest))
+                        TitleText(stringResource(R.string.report_add_rest))
                         Text(
                             stringResource(R.string.report_add_rest_subtitle, posted.repo.substringAfter('/')),
                             style = MaterialTheme.typography.bodyMedium,

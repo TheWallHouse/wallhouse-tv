@@ -64,6 +64,7 @@ import app.tellyscope.data.ScanHit
 import app.tellyscope.ui.theme.SmallNumber
 import app.tellyscope.data.UiText
 import app.tellyscope.data.resolve
+import app.tellyscope.ui.theme.TitleText
 
 /**
  * "Add your TV": pick the brand, follow its steps one at a time, then pick the TV the scan found.
@@ -132,7 +133,7 @@ fun ScanScreen(
             Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            Text(stringResource(R.string.scan_title), style = MaterialTheme.typography.headlineMedium)
+            TitleText(stringResource(R.string.scan_title), style = MaterialTheme.typography.headlineMedium)
             Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.secondaryContainer) {
                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Info, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)

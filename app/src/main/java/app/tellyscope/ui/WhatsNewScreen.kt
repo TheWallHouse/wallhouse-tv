@@ -65,6 +65,7 @@ import app.tellyscope.data.Changelog.Change
 import app.tellyscope.data.Changelog.Kind
 import app.tellyscope.data.Changelog.Release
 import app.tellyscope.data.Update
+import app.tellyscope.ui.theme.TitleText
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -102,7 +103,7 @@ fun WhatsNewScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.settings_whats_new)) },
+                title = { TitleText(stringResource(R.string.settings_whats_new)) },
                 navigationIcon = {
                     IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.whats_new_back)) }
                 },

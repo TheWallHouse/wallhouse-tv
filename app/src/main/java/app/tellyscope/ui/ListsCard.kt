@@ -91,6 +91,7 @@ import app.tellyscope.data.listKind
 import app.tellyscope.data.listMakers
 import app.tellyscope.data.sourceName
 import app.tellyscope.data.squash
+import app.tellyscope.ui.theme.TitleText
 
 @Composable
 private fun Muted(text: String) {
@@ -173,7 +174,7 @@ fun DebloatScreen(
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(if (searching) R.string.lists_which_tv else R.string.lists_debloat)) },
+                title = { TitleText(stringResource(if (searching) R.string.lists_which_tv else R.string.lists_debloat)) },
                 navigationIcon = {
                     IconButton(onClick = goBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.lists_back)) }
                 },

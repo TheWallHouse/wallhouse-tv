@@ -65,6 +65,7 @@ import androidx.compose.ui.res.stringResource
 import app.tellyscope.R
 import app.tellyscope.data.UiText
 import app.tellyscope.data.resolve
+import app.tellyscope.ui.theme.TitleText
 
 /** Where the lists come from, credited in Settings. Its star count is written in, not fetched. */
 internal const val CLEANYOURTV = "https://github.com/Gathin23/cleanyourtv"
@@ -113,7 +114,7 @@ fun SettingsScreen(
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.settings_title)) },
+                title = { TitleText(stringResource(R.string.settings_title)) },
                 navigationIcon = {
                     IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back_to_tv)) }
                 },

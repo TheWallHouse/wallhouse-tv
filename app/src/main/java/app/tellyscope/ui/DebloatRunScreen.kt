@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import app.tellyscope.R
 import app.tellyscope.data.UiText
 import app.tellyscope.data.resolve
+import app.tellyscope.ui.theme.TitleText
 
 /**
  * Debloat after "Yes, disable them": the ticked apps, each marked done, running, waiting or
@@ -51,7 +52,7 @@ fun DebloatRunScreen(run: DebloatRun, back: () -> Unit, retry: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.debloat_title)) },
+                title = { TitleText(stringResource(R.string.debloat_title)) },
                 navigationIcon = { IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.screen_back)) } },
             )
         },
