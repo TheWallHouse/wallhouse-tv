@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
@@ -44,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
@@ -148,7 +148,7 @@ private fun VersionHeading(r: Release, isInstalled: Boolean, notInstalled: Boole
             Text(shortDate(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.weight(1f))
-        if (isInstalled) Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+        if (isInstalled) Surface(shape = RectangleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
             Text(
                 stringResource(R.string.whats_new_installed),
                 Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
@@ -156,7 +156,7 @@ private fun VersionHeading(r: Release, isInstalled: Boolean, notInstalled: Boole
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
         }
-        if (notInstalled) Surface(shape = RoundedCornerShape(8.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
+        if (notInstalled) Surface(shape = RectangleShape, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
             Text(
                 stringResource(R.string.whats_new_not_installed),
                 Modifier.padding(horizontal = 8.dp, vertical = 2.dp),

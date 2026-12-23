@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
@@ -47,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
@@ -172,13 +172,9 @@ internal fun HistoryList(
     }
 }
 
-/** A row of a grouped list: the group's ends are rounded, the rows between nearly square. */
-internal fun groupShape(i: Int, n: Int) = RoundedCornerShape(
-    topStart = if (i == 0) 16.dp else 4.dp,
-    topEnd = if (i == 0) 16.dp else 4.dp,
-    bottomStart = if (i == n - 1) 16.dp else 4.dp,
-    bottomEnd = if (i == n - 1) 16.dp else 4.dp,
-)
+/** A row of a grouped list. Square at every row: WallHouse rounds nothing. */
+@Suppress("UNUSED_PARAMETER")
+internal fun groupShape(i: Int, n: Int) = RectangleShape
 
 internal object HistoryIcons {
     // Material's history: a clock with an arrow round it. Absolute commands only, as in TileIcons.

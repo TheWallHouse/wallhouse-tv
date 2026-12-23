@@ -27,14 +27,12 @@ import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
@@ -51,6 +49,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -74,6 +73,9 @@ import app.tellyscope.data.DeviceState
 import app.tellyscope.data.Snapshot
 import app.tellyscope.data.deviceKind
 import app.tellyscope.data.resolve
+import app.tellyscope.ui.theme.hairline
+import app.tellyscope.ui.theme.spoken
+import app.tellyscope.ui.theme.titled
 
 /*
  * The TV's header, shared by the tabs that lead with the TV: the big hero, which collapses as the
@@ -129,7 +131,7 @@ internal fun Cookie(device: Device, size: Dp) {
     val c = MaterialTheme.colorScheme
     val on = device.state == DeviceState.Online
     Box(
-        Modifier.size(size).clip(MaterialShapes.Cookie9Sided.toShape()).background(if (on) c.primaryContainer else c.surfaceContainerHighest),
+        Modifier.size(size).clip(RectangleShape).background(if (on) c.primaryContainer else c.surfaceContainerHighest),
         contentAlignment = Alignment.Center,
     ) {
         Icon(DeviceIcons.of(kind), contentDescription = kind.word(), Modifier.size(size / 2), tint = if (on) c.onPrimaryContainer else c.outline)
@@ -158,18 +160,19 @@ fun TvHero(state: UiState, live: Snapshot?, actions: DeviceActions, chips: Boole
             ) {
                 Box(Modifier.onGloballyPositioned { morph.heroCookie = it.rectInRoot() }) { Cookie(device, 80.dp) }
                 Text(
-                    name(device),
+                    titled(name(device)),
                     style = MaterialTheme.typography.headlineMediumEmphasized,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 16.dp).onGloballyPositioned { morph.heroName = it.rectInRoot() },
+                    modifier = Modifier.padding(horizontal = 16.dp).onGloballyPositioned { morph.heroName = it.rectInRoot() }.spoken(name(device)),
                 )
             }
             Column(Modifier.graphicsLayer { alpha = detailAlpha(collapse()) }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val made = makerLine(device)
                 if (made.isNotEmpty()) Text(made, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                 val health = live?.let { Copy.health(it, heaviest(it, state.device.apps)) }
-                Surface(shape = CircleShape, color = if (health?.ok == false) c.errorContainer else c.secondaryContainer) {
+                val unwell = health?.ok == false
+                Surface(shape = RectangleShape, color = if (unwell) c.errorContainer else Color.Transparent, border = if (unwell) null else hairline()) {
                     Row(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (health != null) {
                             Icon(if (health.ok) Icons.Default.CheckCircle else Icons.Default.Warning, null, Modifier.size(16.dp), tint = if (health.ok) c.primary else c.error)
@@ -206,14 +209,14 @@ fun TvBarTitle(device: Device, collapse: () -> Float, morph: HeroMorph, modifier
         Box(landed.onGloballyPositioned { morph.barCookie = it.rectInRoot() }) { Cookie(device, 32.dp) }
         Spacer(Modifier.width(12.dp))
         Text(
-            name(device),
+            titled(name(device)),
             style = MaterialTheme.typography.titleLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false).then(landed).onGloballyPositioned { morph.barName = it.rectInRoot() },
+            modifier = Modifier.weight(1f, fill = false).then(landed).onGloballyPositioned { morph.barName = it.rectInRoot() }.spoken(name(device)),
         )
         Spacer(Modifier.width(12.dp))
-        Surface(modifier = Modifier.graphicsLayer { alpha = titleAlpha(collapse()) }, shape = CircleShape, color = if (on) c.primaryContainer else c.surfaceContainerHighest, contentColor = if (on) c.onPrimaryContainer else c.onSurfaceVariant) {
+        Surface(modifier = Modifier.graphicsLayer { alpha = titleAlpha(collapse()) }, shape = RectangleShape, color = if (on) c.primaryContainer else c.surfaceContainerHighest, contentColor = if (on) c.onPrimaryContainer else c.onSurfaceVariant) {
             Row(Modifier.padding(horizontal = 8.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                 StateDot(device.state)
                 Spacer(Modifier.width(6.dp))
@@ -244,7 +247,7 @@ internal fun HeroMorphOverlay(device: Device, morph: HeroMorph, collapse: () -> 
     Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.positionInRoot() }.clearAndSetSemantics {}) {
         Box(Modifier.graphicsLayer { travel(morph.heroCookie, morph.barCookie) }) { Cookie(device, 80.dp) }
         Text(
-            name(device),
+            titled(name(device)),
             style = MaterialTheme.typography.headlineMediumEmphasized,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
@@ -338,7 +341,7 @@ internal fun PinnedSegments(labels: List<String>, selected: Int, color: Color, i
 internal fun EmptyState(icon: ImageVector, title: String, line: String) {
     val c = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().padding(top = 96.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(56.dp).clip(CircleShape).background(c.surfaceContainerHighest), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(56.dp).clip(RectangleShape).background(c.surfaceContainerHighest), contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = null, Modifier.size(28.dp), tint = c.onSurfaceVariant)
         }
         Spacer(Modifier.height(16.dp))

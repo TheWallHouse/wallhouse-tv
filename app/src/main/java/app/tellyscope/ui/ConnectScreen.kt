@@ -44,6 +44,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -234,7 +235,7 @@ fun ConnectScreen(
 /** The round error badge heading No answer and Can't reach the TV. */
 @Composable
 private fun ProblemIcon(icon: ImageVector) {
-    Surface(Modifier.size(64.dp), shape = CircleShape, color = MaterialTheme.colorScheme.errorContainer) {
+    Surface(Modifier.size(64.dp), shape = RectangleShape, color = MaterialTheme.colorScheme.errorContainer) {
         Box(contentAlignment = Alignment.Center) {
             Icon(icon, null, Modifier.size(32.dp), tint = MaterialTheme.colorScheme.onErrorContainer)
         }

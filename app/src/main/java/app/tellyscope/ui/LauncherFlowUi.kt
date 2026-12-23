@@ -25,7 +25,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -42,7 +41,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
@@ -53,7 +51,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +62,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
@@ -703,23 +702,20 @@ private fun InstallWarningCard(w: InstallWarning, device: Device, launcher: Stri
 @Composable
 private fun WarningBadge() {
     val c = MaterialTheme.colorScheme
-    Box(Modifier.size(56.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(c.errorContainer), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(56.dp).clip(RectangleShape).background(c.errorContainer), contentAlignment = Alignment.Center) {
         Icon(Icons.Default.Warning, null, Modifier.size(32.dp), tint = c.onErrorContainer)
     }
 }
 
-/** Row [i] of a segmented list ending at [last]: the ends rounded, the joins tight. */
-private fun segment(i: Int, last: Int): RoundedCornerShape {
-    val top = if (i == 0) 16.dp else 4.dp
-    val bottom = if (i == last) 16.dp else 4.dp
-    return RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
-}
+/** Row [i] of a segmented list ending at [last]. Square at every row: WallHouse rounds nothing. */
+@Suppress("UNUSED_PARAMETER")
+private fun segment(i: Int, last: Int) = RectangleShape
 
 /** One launcher in the picker: its name, a chip when [have] is on the TV, then [details]. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PickRow(
-    shape: RoundedCornerShape,
+    shape: Shape,
     on: Boolean,
     name: String,
     have: AppInfo?,
@@ -752,7 +748,7 @@ private fun PickRow(
 private fun InstalledChip(home: Boolean) {
     val c = MaterialTheme.colorScheme
     Surface(
-        shape = RoundedCornerShape(8.dp),
+        shape = RectangleShape,
         color = if (home) c.tertiary else Color.Transparent,
         contentColor = if (home) c.onTertiary else c.onSurfaceVariant,
         border = if (home) null else BorderStroke(1.dp, c.outline),
@@ -767,7 +763,7 @@ private fun InstalledChip(home: Boolean) {
 
 @Composable
 private fun Hero(icon: ImageVector, bg: Color, fg: Color) {
-    Box(Modifier.size(64.dp).background(bg, CircleShape), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(64.dp).background(bg, RectangleShape), contentAlignment = Alignment.Center) {
         Icon(icon, null, Modifier.size(32.dp), tint = fg)
     }
 }

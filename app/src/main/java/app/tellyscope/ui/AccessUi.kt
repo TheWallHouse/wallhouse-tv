@@ -43,7 +43,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -53,7 +52,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +63,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
@@ -211,7 +210,7 @@ fun AccessWarning(access: TvAccess, actions: AccessActions, onWho: () -> Unit, s
                         Text(Copy.connectedFrom(if (o.who == AccessClient.Who.OnTv) Copy.ON_TV.resolve().lowercase() else o.address, o.connections).resolve(), style = MaterialTheme.typography.bodyLarge)
                     }
                     Row(
-                        Modifier.padding(top = 8.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onWho).padding(vertical = 4.dp),
+                        Modifier.padding(top = 8.dp).clip(RectangleShape).clickable(onClick = onWho).padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(Copy.WHO_HAS_ACCESS.resolve(), style = MaterialTheme.typography.labelLarge)
@@ -416,10 +415,8 @@ private fun LazyListScope.section(title: UiText) = item {
 private fun <T> LazyListScope.segmented(rows: List<T>, row: @Composable (T) -> Unit) {
     rows.forEachIndexed { i, r ->
         item {
-            val top = if (i == 0) 16.dp else 4.dp
-            val bottom = if (i == rows.lastIndex) 16.dp else 4.dp
             Surface(
-                shape = RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom),
+                shape = RectangleShape,
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 modifier = Modifier.fillMaxWidth().padding(bottom = 2.dp),
             ) { row(r) }
@@ -507,7 +504,7 @@ private fun AccessRow(icon: ImageVector, title: String, chip: Chip?, lines: @Com
                     Spacer(Modifier.width(8.dp))
                     val filled = chip == Chip.App
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RectangleShape,
                         color = if (filled) c.secondaryContainer else Color.Transparent,
                         contentColor = if (filled) c.onSecondaryContainer else c.onSurfaceVariant,
                         border = if (filled) null else BorderStroke(1.dp, c.outline),
@@ -638,7 +635,7 @@ private fun Outcome(
         modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.size(96.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(bg), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(96.dp).clip(RectangleShape).background(bg), contentAlignment = Alignment.Center) {
             Icon(if (kind == Verdict.Done) AccessIcons.ShieldOk else AccessIcons.Shield, contentDescription = null, Modifier.size(44.dp), tint = fg)
         }
         Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 32.dp))
