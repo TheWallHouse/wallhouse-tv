@@ -320,6 +320,9 @@
     <string name="copy_reboot_refused">A TV non aceptou reiniciarse. Usa o seu propio control remoto ou o seu botón de acendido.</string>
     <string name="copy_reboot_ignored">A TV non se reiniciou. Usa o seu propio control remoto ou o seu botón de acendido.</string>
     <string name="copy_remote_offline_wake">volve funcionar cando se reconecte</string>
+    <string name="copy_remote_infrared">Infravermellos</string>
+    <string name="copy_remote_infrared_aim">apunta o móbil á TV</string>
+    <string name="copy_infrared_failed">O emisor de infravermellos do móbil non enviou esa tecla.</string>
     <string name="copy_type_hint">Selecciona un cadro de texto na TV, como un de busca, e escribe aquí.</string>
     <string name="copy_backspace">Borrar a última letra que escribiches na TV</string>
     <string name="copy_screen_off">Pantalla apagada</string>

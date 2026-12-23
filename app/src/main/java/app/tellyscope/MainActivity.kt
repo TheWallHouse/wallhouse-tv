@@ -148,6 +148,7 @@ class MainActivity : ComponentActivity() {
                                         historySeen = SeenBook(File(filesDir, "history-seen.properties")),
                                         appFacts = AppFacts(installedVersion(), "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}"),
                                         launcherDownload = if (scenario != null) null else AndroidLauncherDownload(applicationContext),
+                                        emitter = if (scenario != null) null else app.tellyscope.data.irEmitter(applicationContext),
                                     )
                                 }
                             },

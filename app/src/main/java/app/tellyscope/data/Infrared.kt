@@ -7,16 +7,28 @@ import android.hardware.ConsumerIrManager
 import app.tellyscope.adb.RemoteKey
 import app.tellyscope.ir.IrButton
 import app.tellyscope.ir.IrSignal
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-/** The phone's infrared emitter. [send] returns once the light has gone out, so it is never called on the main thread. */
+/** The phone's infrared emitter. [send] returns once the light has gone out. */
 fun interface IrEmitter {
-    fun send(signal: IrSignal)
+    suspend fun send(signal: IrSignal)
 }
 
 /** This phone's emitter, or null on the many phones that have none. */
 fun irEmitter(context: Context): IrEmitter? {
     val manager = context.getSystemService(ConsumerIrManager::class.java)?.takeIf { it.hasIrEmitter() } ?: return null
-    return IrEmitter { manager.transmit(it.carrierHz, it.pattern.toIntArray()) }
+    // transmit blocks for as long as the signal lasts.
+    return IrEmitter { withContext(Dispatchers.IO) { manager.transmit(it.carrierHz, it.pattern.toIntArray()) } }
+}
+
+/** The names on TVs that Vestel builds: they all take Vestel's remote. */
+private val VESTEL = setOf("vestel", "telefunken", "finlux", "digihome", "bush", "techwood")
+
+/** The remote this app ships for [device]'s maker, by its name for [app.tellyscope.ir.IrRemote.bundled]; null when it ships none. */
+fun irRemoteName(device: Device): String? {
+    val makers = listOfNotNull(device.brand, device.manufacturer, device.lastKnown?.brand, device.lastKnown?.manufacturer)
+    return "vestel".takeIf { makers.any { it.trim().lowercase() in VESTEL } }
 }
 
 /** The button of a TV's own remote that does what this key does, or null where remotes have none. */

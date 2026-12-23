@@ -229,6 +229,9 @@ fun RemoteScreen(
     val device = state.selected ?: return
     val restart = state.restarting[device.id]
     val live = device.state == DeviceState.Online && restart == null
+    // A TV the network can't reach still takes the keys its own remote has, as light.
+    val infrared = state.infrared && restart == null
+    val keys = live || infrared
     val screenOff = device.id in state.screenOff
     // Android 14 moved the call that turns the picture off out of the shell's reach.
     val screenControl = (device.android?.substringBefore('.')?.toIntOrNull() ?: 0) < 14 || screenOff
@@ -284,15 +287,15 @@ fun RemoteScreen(
                 Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                RemoteHeader(state, device, restart, screenOff, onRestartTap = { hidden = null }) {
+                RemoteHeader(state, device, restart, screenOff, infrared, onRestartTap = { hidden = null }) {
                     HeaderMenu(screenControl, screenOff, live, showTip = state.screenOffTip, actions, onRestart = { confirmReboot = true }, onButtons = { editing = true })
                 }
                 CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) { Column(
-                    Modifier.weight(1f).alpha(if (live) 1f else 0.38f),
+                    Modifier.weight(1f).alpha(if (keys) 1f else 0.38f),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (short) RoundKey(RemoteKey.MUTE, stringResource(R.string.remote_mute), live, actions.press, size = 56.dp) { Icon(RemoteIcons.VolumeOff, null) }
+                        if (short) RoundKey(RemoteKey.MUTE, stringResource(R.string.remote_mute), keys, actions.press, size = 56.dp) { Icon(RemoteIcons.VolumeOff, null) }
                         BoxWithConstraints(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
                             val room = minOf(maxWidth, maxHeight)
                             val cramped = room < DPAD_MIN
@@ -300,18 +303,18 @@ fun RemoteScreen(
                             LaunchedEffect(cramped, hintFits) { if (cramped) tight = true else if (hintFits) tight = false }
                             // 12 dp clear above and below while there's room; the gap gives way before the pad does,
                             // and the pad never outgrows its box, so it can't overlap the header or the keys.
-                            DPad(live, actions.press, (room - 24.dp).coerceIn(DPAD_MIN, DPAD_MAX).coerceAtMost(room))
+                            DPad(keys, actions.press, (room - 24.dp).coerceIn(DPAD_MIN, DPAD_MAX).coerceAtMost(room))
                         }
                         // Up above down, like the rocker on the side of a real remote.
                         if (short) Column(Modifier.width(56.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             val (outer, inner) = 28.dp to 4.dp
                             val tall = Modifier.fillMaxWidth().height(72.dp)
                             KeySurface(
-                                RemoteKey.VOLUME_UP, stringResource(R.string.remote_volume_up), live, actions.press, RoundedCornerShape(outer, outer, inner, inner),
+                                RemoteKey.VOLUME_UP, stringResource(R.string.remote_volume_up), keys, actions.press, RoundedCornerShape(outer, outer, inner, inner),
                                 MaterialTheme.colorScheme.secondaryContainer, tall,
                             ) { Icon(RemoteIcons.VolumeUp, null) }
                             KeySurface(
-                                RemoteKey.VOLUME_DOWN, stringResource(R.string.remote_volume_down), live, actions.press, RoundedCornerShape(inner, inner, outer, outer),
+                                RemoteKey.VOLUME_DOWN, stringResource(R.string.remote_volume_down), keys, actions.press, RoundedCornerShape(inner, inner, outer, outer),
                                 MaterialTheme.colorScheme.secondaryContainer, tall,
                             ) { Icon(RemoteIcons.VolumeDown, null) }
                         }
@@ -319,39 +322,42 @@ fun RemoteScreen(
                     // While typing these shrink so the D-pad keeps its room; 48 dp is still a full touch target.
                     val side = if (typing) 48.dp else 64.dp
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        RoundKey(RemoteKey.BACK, stringResource(R.string.remote_back), live, actions.press, Modifier.align(Alignment.CenterStart), size = side) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
-                        RoundKey(RemoteKey.HOME, stringResource(R.string.remote_home), live, actions.press, size = if (typing) 56.dp else 80.dp) {
+                        RoundKey(RemoteKey.BACK, stringResource(R.string.remote_back), keys, actions.press, Modifier.align(Alignment.CenterStart), size = side) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
+                        RoundKey(RemoteKey.HOME, stringResource(R.string.remote_home), keys, actions.press, size = if (typing) 56.dp else 80.dp) {
                             Icon(Icons.Outlined.Home, null, Modifier.size(if (typing) 24.dp else 32.dp))
                         }
-                        RoundKey(RemoteKey.MENU, stringResource(R.string.remote_menu), live, actions.press, Modifier.align(Alignment.CenterEnd), size = side) { Icon(Icons.Default.Menu, null) }
+                        RoundKey(RemoteKey.MENU, stringResource(R.string.remote_menu), keys, actions.press, Modifier.align(Alignment.CenterEnd), size = side) { Icon(Icons.Default.Menu, null) }
                     }
                     if (!typing && !short) {
                     Spacer(Modifier.height(rowGap))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        RoundKey(RemoteKey.MUTE, stringResource(R.string.remote_mute), live, actions.press) { Icon(RemoteIcons.VolumeOff, null) }
+                        RoundKey(RemoteKey.MUTE, stringResource(R.string.remote_mute), keys, actions.press) { Icon(RemoteIcons.VolumeOff, null) }
                         // One split pill: two halves of the same key, so the gap stays narrow.
                         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             val (outer, inner) = 32.dp to 4.dp
                             KeySurface(
-                                RemoteKey.VOLUME_DOWN, stringResource(R.string.remote_volume_down), live, actions.press, RoundedCornerShape(outer, inner, inner, outer),
+                                RemoteKey.VOLUME_DOWN, stringResource(R.string.remote_volume_down), keys, actions.press, RoundedCornerShape(outer, inner, inner, outer),
                                 MaterialTheme.colorScheme.secondaryContainer, Modifier.weight(1f).height(64.dp),
                             ) { Icon(RemoteIcons.VolumeDown, null) }
                             KeySurface(
-                                RemoteKey.VOLUME_UP, stringResource(R.string.remote_volume_up), live, actions.press, RoundedCornerShape(inner, outer, outer, inner),
+                                RemoteKey.VOLUME_UP, stringResource(R.string.remote_volume_up), keys, actions.press, RoundedCornerShape(inner, outer, outer, inner),
                                 MaterialTheme.colorScheme.secondaryContainer, Modifier.weight(1f).height(64.dp),
                             ) { Icon(RemoteIcons.VolumeUp, null) }
                         }
                     }
                     }
+                    // Light carries a remote's keys and nothing else: no typing, no opening an app by name.
+                    if (!infrared) {
                     // Twice the usual gap, so a thumb aiming at a volume key doesn't land in the text box.
                     Spacer(Modifier.height(if (typing) rowGap else 24.dp))
                     Keyboard(
                         live, actions.type, actions.press, hint = !tight && !typing,
                         modifier = Modifier.onGloballyPositioned { field = it.boundsInWindow() },
                     )
+                    }
                 } }
                 // Under the keys, out of a thumb's way.
-                if (!typing) {
+                if (!typing && !infrared) {
                     Spacer(Modifier.height(if (tight) 8.dp else 16.dp))
                     CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) {
                         ButtonsRow(RemoteButtons.shown(state.device.dock, SharedLists.state.collectAsState().value.streaming, cap), state.device.apps, live, actions, onEdit = { editing = true })
@@ -368,7 +374,7 @@ fun RemoteScreen(
  * [menu] sits at its end, centred on the name and its line.
  */
 @Composable
-private fun RemoteHeader(state: UiState, device: Device, restart: Restart?, screenOff: Boolean, onRestartTap: () -> Unit, menu: @Composable () -> Unit) {
+private fun RemoteHeader(state: UiState, device: Device, restart: Restart?, screenOff: Boolean, infrared: Boolean, onRestartTap: () -> Unit, menu: @Composable () -> Unit) {
     val c = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().padding(start = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Cookie(device, 48.dp)
@@ -378,6 +384,7 @@ private fun RemoteHeader(state: UiState, device: Device, restart: Restart?, scre
             when {
                 restart != null -> RestartStatus(late = restart.phase(state.clock()) != Restart.Phase.Waiting, onClick = onRestartTap)
                 screenOff -> StateLine(Copy.SCREEN_OFF.resolve(), Copy.SCREEN_OFF_WAKE.resolve())
+                infrared -> StateLine(Copy.REMOTE_INFRARED.resolve(), Copy.REMOTE_INFRARED_AIM.resolve())
                 device.state != DeviceState.Online -> StateLine(Copy.state(device.state).resolve(), Copy.REMOTE_OFFLINE_WAKE.resolve())
                 else -> {
                     val health = state.device.snapshot?.let { Copy.health(it, heaviest(it, state.device.apps)).text.resolve() }
