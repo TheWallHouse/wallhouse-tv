@@ -333,6 +333,17 @@ private fun CardTitle(icon: androidx.compose.ui.graphics.vector.ImageVector, tex
     }
 }
 
+/** All there is to say about a TV added as a remote only, where a connected TV shows its vitals. */
+@Composable
+internal fun RemoteOnlyCard() {
+    Card {
+        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+            CardTitle(Icons.Default.Info, stringResource(R.string.device_remote_only))
+            Text(stringResource(R.string.device_remote_only_text), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+        }
+    }
+}
+
 @Composable
 internal fun OfflineCard(device: Device, now: Long, onReconnect: () -> Unit) {
     // Material 3 has no warning role; tertiary is the standard stand-in, kept apart from error.

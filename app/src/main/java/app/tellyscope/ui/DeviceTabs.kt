@@ -115,6 +115,7 @@ import app.tellyscope.data.DeviceState
 import app.tellyscope.data.HistoryBook
 import app.tellyscope.data.Snapshot
 import app.tellyscope.data.Suggestions
+import app.tellyscope.data.remoteOnly
 import app.tellyscope.data.resolve
 import kotlinx.coroutines.launch
 
@@ -270,7 +271,8 @@ fun DeviceTabsScreen(
                 }
             },
             bottomBar = {
-                ShortNavigationBar {
+                // A remote-only TV has one page: the other tabs all need a connection it will never have.
+                if (!device.remoteOnly) ShortNavigationBar {
                     TvTab.entries.forEach { t ->
                         ShortNavigationBarItem(
                             selected = tab == t,
@@ -319,7 +321,9 @@ fun DeviceTabsScreen(
                 val live = snap?.takeIf { !offline }
                 if (!searching) item(key = "hero") { Box(Modifier.padding(top = 4.dp)) { TvHero(state, live, actions, chips = tab == TvTab.Overview, collapse = { collapse }, morph = morph, onHeight = { heroHeight = it }) } }
                 when (tab) {
-                    TvTab.Overview -> {
+                    TvTab.Overview -> if (device.remoteOnly) {
+                        item { RemoteOnlyCard() }
+                    } else {
                         val restart = state.restarting[device.id]
                         if (restart != null) {
                             item { RestartingCard(restart, state.clock()) }

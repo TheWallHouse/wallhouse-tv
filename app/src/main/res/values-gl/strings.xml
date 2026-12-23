@@ -920,6 +920,8 @@
     <string name="device_connect_again">Volver conectar</string>
     <string name="device_not_allowed_hint">Despois preme Permitir na TV e marca \"Permitir sempre desde este ordenador\".</string>
     <string name="device_offline">Sen conexión</string>
+    <string name="device_remote_only">Só mando</string>
+    <string name="device_remote_only_text">Esta TV manéxase por infravermellos: abre o Control remoto e apunta o móbil á TV. Para instalar apps ou personalizala, engádea tamén por Wi-Fi.</string>
     <string name="device_offline_text">Vista por última vez %1$s. Volve conectarse soa cando a TV se acende de novo.</string>
     <string name="device_a_while_ago">hai un anaco</string>
     <string name="device_reconnect">Volver conectar</string>

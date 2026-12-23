@@ -1075,6 +1075,8 @@
     <!-- "Always allow from this computer" is the TV's own wording -->
     <string name="device_not_allowed_hint">Then press Allow on the TV, and tick \"Always allow from this computer\".</string>
     <string name="device_offline">Offline</string>
+    <string name="device_remote_only">Remote only</string>
+    <string name="device_remote_only_text">This TV is driven by infrared: open the Remote and point the phone at the TV. To install apps or change its look, also add it over Wi-Fi.</string>
     <!-- %1$s is how long ago, like "5 minutes ago", or device_a_while_ago -->
     <string name="device_offline_text">Last seen %1$s. It reconnects on its own when the TV is back on.</string>
     <string name="device_a_while_ago">a while ago</string>

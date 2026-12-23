@@ -917,6 +917,8 @@
     <string name="device_connect_again">Volver a conectar</string>
     <string name="device_not_allowed_hint">Luego pulsa Permitir en la TV y marca \"Permitir siempre desde esta computadora\".</string>
     <string name="device_offline">Sin conexión</string>
+    <string name="device_remote_only">Solo mando</string>
+    <string name="device_remote_only_text">Esta TV se maneja por infrarrojos: abre el Control remoto y apunta el móvil a la TV. Para instalar apps o personalizarla, añádela también por Wi-Fi.</string>
     <string name="device_offline_text">Vista por última vez %1$s. Se reconecta sola cuando la TV vuelve a encenderse.</string>
     <string name="device_a_while_ago">hace un rato</string>
     <string name="device_reconnect">Reconectar</string>

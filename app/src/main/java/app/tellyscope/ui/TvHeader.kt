@@ -72,6 +72,7 @@ import app.tellyscope.data.Device
 import app.tellyscope.data.DeviceState
 import app.tellyscope.data.Snapshot
 import app.tellyscope.data.deviceKind
+import app.tellyscope.data.remoteOnly
 import app.tellyscope.data.resolve
 import app.tellyscope.ui.theme.hairline
 import app.tellyscope.ui.theme.spoken
@@ -178,7 +179,8 @@ fun TvHero(state: UiState, live: Snapshot?, actions: DeviceActions, chips: Boole
                             Icon(if (health.ok) Icons.Default.CheckCircle else Icons.Default.Warning, null, Modifier.size(16.dp), tint = if (health.ok) c.primary else c.error)
                         } else StateDot(device.state)
                         Spacer(Modifier.width(8.dp))
-                        Text((health?.text ?: Copy.state(device.state)).resolve(), style = MaterialTheme.typography.labelLarge)
+                        // "Offline" would read as a fault on a TV that was never meant to connect.
+                        Text((if (device.remoteOnly) Copy.REMOTE_INFRARED else health?.text ?: Copy.state(device.state)).resolve(), style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
@@ -220,7 +222,7 @@ fun TvBarTitle(device: Device, collapse: () -> Float, morph: HeroMorph, modifier
             Row(Modifier.padding(horizontal = 8.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                 StateDot(device.state)
                 Spacer(Modifier.width(6.dp))
-                Text(Copy.state(device.state).resolve(), style = MaterialTheme.typography.labelMedium)
+                Text((if (device.remoteOnly) Copy.REMOTE_INFRARED else Copy.state(device.state)).resolve(), style = MaterialTheme.typography.labelMedium)
             }
         }
     }

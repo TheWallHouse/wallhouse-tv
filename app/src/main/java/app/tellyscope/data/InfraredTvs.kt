@@ -116,3 +116,6 @@ class WithInfraredTvs(private val source: DeviceSource, private val store: Infra
         const val PREFIX = "infrared:"
     }
 }
+
+/** A TV added as a remote only: it has no address, so there is nothing of it to connect to or read. */
+val Device.remoteOnly: Boolean get() = hit.ip.isEmpty()

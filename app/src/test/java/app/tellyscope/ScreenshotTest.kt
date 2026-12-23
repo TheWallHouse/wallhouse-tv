@@ -320,6 +320,19 @@ class ScreenshotTest {
     @Test fun md3_offline() = md3("62_md3_offline", false) { md3State().let { it.copy(selectedId = it.devices[2].id, device = DeviceUi(history = it.device.history)) } }
     @Test fun md3_offline_dark() = md3("62_md3_offline", true) { md3State().let { it.copy(selectedId = it.devices[2].id, device = DeviceUi(history = it.device.history)) } }
 
+    // A TV added as a remote only (WallHouse): one page with the Remote, no tabs, nothing that asks to reconnect.
+    private fun remoteOnlyState() = md3State().let { st ->
+        val tv = st.devices[2].let { it.copy(hit = it.hit.copy(ip = ""), brand = "Vestel", nickname = "Vestel TV") }
+        st.copy(devices = listOf(tv), selectedId = tv.id, device = DeviceUi(), irEmitter = true)
+    }
+    @Test fun md3_remoteOnly() = md3("63_md3_remote_only", true, ::remoteOnlyState)
+    @Test fun aRemoteOnlyTvHasOnePage() {
+        compose.setContent { TellyscopeTheme(dynamic = false) { DeviceTabsScreen(remoteOnlyState(), DeviceActions()) } }
+        compose.onNodeWithText("Remote only").assertExists()
+        compose.onNodeWithText("Remote", useUnmergedTree = true).assertExists()
+        listOf("Apps", "Files", "Tweaks", "Reconnect", "Offline").forEach { compose.onNodeWithText(it, useUnmergedTree = true).assertDoesNotExist() }
+    }
+
     /**
      * Scrolled past the hero: it has collapsed into the bar, with the ⋮ menu still in place. On a
      * phone-height screen, so each tab has more than a screenful to scroll.
