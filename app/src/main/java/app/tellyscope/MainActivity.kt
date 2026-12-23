@@ -101,7 +101,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // The app is black whatever the phone's theme, so the bars' icons are always the light ones.
+        enableEdgeToEdge(
+            androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+        )
         // Real TVs by default. Launch with `--es scenario fake|empty|noallow` to run on
         // made-up data: the full app, the empty-scan guide, or the Allow timeout.
         val scenario = when (intent.getStringExtra("scenario")) {

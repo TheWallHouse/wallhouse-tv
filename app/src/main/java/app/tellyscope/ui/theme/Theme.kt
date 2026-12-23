@@ -132,17 +132,12 @@ fun TellyscopeTheme(
     dynamic: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    val context = LocalContext.current
-    val colors = when {
-        dynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        dark -> DarkBrand
-        else -> LightBrand
-    }
+    // WallHouse has one look (WallHouse.kt): [dark] and [dynamic] stay for the callers Tellyscope's code has.
     MaterialExpressiveTheme(
-        colorScheme = colors,
+        colorScheme = WallHouseColors,
         motionScheme = MotionScheme.expressive(),
-        typography = Typography(),
+        shapes = WallHouseShapes,
+        typography = WallHouseTypography,
         content = content,
     )
 }
