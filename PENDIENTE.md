@@ -92,6 +92,11 @@ Nada de esto se ha probado contra una tele real. La app de pruebas es "WallHouse
 - Brillo desde el mando, según salga la lectura de arriba.
 - El nombre de la tele se corta pronto en la cabecera del mando, porque los dos botones nuevos le quitan sitio.
 
+### App de pruebas
+
+- La compilación alpha (`1.0.3-alpha.1`) avisa de que "ya está disponible WallHouse TV 1.0.3", porque cree que
+  la versión publicada es más nueva. Se cierra con "Cancelar"; conviene silenciarlo en las compilaciones alpha.
+
 ### Estilo
 
 - Los botones de acción, el selector de tres partes de Apps y el indicador de la barra inferior siguen
