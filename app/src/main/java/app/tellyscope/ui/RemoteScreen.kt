@@ -288,6 +288,16 @@ fun RemoteScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 RemoteHeader(state, device, restart, screenOff, infrared, onRestartTap = { hidden = null }) {
+                    // Where a TV's own remote has its power key: the top corner.
+                    CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) {
+                        if (screenControl && !infrared) {
+                            ScreenKey(screenOff, live, actions.screenOff)
+                            Spacer(Modifier.width(8.dp))
+                        }
+                        RoundKey(RemoteKey.POWER, stringResource(R.string.remote_power), keys, actions.press, Modifier.alpha(if (keys) 1f else 0.38f), size = 48.dp) {
+                            Icon(RemoteIcons.Power, null, tint = MaterialTheme.colorScheme.error)
+                        }
+                    }
                     HeaderMenu(screenControl, screenOff, live, showTip = state.screenOffTip, actions, onRestart = { confirmReboot = true }, onButtons = { editing = true })
                 }
                 CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) { Column(
@@ -394,7 +404,7 @@ private fun RemoteHeader(state: UiState, device: Device, restart: Restart?, scre
             }
         }
         // Out by the button's own padding, so the glyph's edge lines up with the keys and buttons below.
-        Box(Modifier.offset(x = 12.dp)) { menu() }
+        Row(Modifier.offset(x = 12.dp), verticalAlignment = Alignment.CenterVertically) { menu() }
     }
 }
 
@@ -454,6 +464,28 @@ private fun RoundKey(
     size: Dp = 64.dp,
     icon: @Composable () -> Unit,
 ) = KeySurface(key, label, enabled, press, CircleShape, MaterialTheme.colorScheme.secondaryContainer, modifier.size(size), icon)
+
+/** Turns the TV's picture off, or back on; lit while it is off. No [RemoteKey]: a TV's own remote has no such key. */
+@Composable
+private fun ScreenKey(off: Boolean, enabled: Boolean, set: (Boolean) -> Unit) {
+    val c = MaterialTheme.colorScheme
+    val haptic = LocalHapticFeedback.current
+    val haptics = LocalKeyHaptics.current
+    val label = (if (off) Copy.SCREEN_ON else Copy.SCREEN_OFF).resolve()
+    Surface(
+        onClick = {
+            if (haptics) haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
+            set(!off)
+        },
+        enabled = enabled,
+        shape = CircleShape,
+        color = if (off) c.primary else c.secondaryContainer,
+        contentColor = if (off) c.onPrimary else c.onSecondaryContainer,
+        modifier = Modifier.size(48.dp).alpha(if (enabled) 1f else 0.38f).semantics { contentDescription = label },
+    ) {
+        Box(contentAlignment = Alignment.Center) { Icon(RemoteIcons.TvOff, null) }
+    }
+}
 
 /** Off in Settings, a key press or a button tap doesn't vibrate. */
 private val LocalKeyHaptics = staticCompositionLocalOf { true }
@@ -964,6 +996,12 @@ private object RemoteIcons {
             "M19 12C19 12.94 18.8 13.82 18.46 14.64L19.97 16.15C20.63 14.91 21 13.5 21 12C21 7.72 18.01 4.14 14 3.23L14 5.29C16.89 6.15 19 8.83 19 12Z" +
             "M4.27 3L3 4.27L7.73 9L3 9L3 15L7 15L12 20L12 13.27L16.25 17.52C15.58 18.04 14.83 18.45 14 18.7L14 20.76C15.38 20.45 16.63 19.81 17.69 18.95" +
             "L19.73 21L21 19.73L12 10.73L4.27 3Z M12 4L9.91 6.09L12 8.18L12 4Z",
+    )
+    val Power = icon(
+        "Power",
+        "M13 3L11 3L11 13L13 13L13 3Z" +
+            "M17.83 5.17L16.41 6.59C17.99 7.86 19 9.81 19 12C19 15.87 15.87 19 12 19C8.13 19 5 15.87 5 12C5 9.81 6.01 7.86 7.58 6.58L6.17 5.17" +
+            "C4.23 6.82 3 9.26 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12C21 9.26 19.77 6.82 17.83 5.17Z",
     )
     val DragHandle = icon("DragHandle", "M20 9L4 9L4 11L20 11L20 9Z M4 15L20 15L20 13L4 13L4 15Z")
 

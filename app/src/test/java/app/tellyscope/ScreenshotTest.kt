@@ -1204,7 +1204,7 @@ class ScreenshotTest {
 
     @Test fun remoteKeysAreIconsWithSpokenNames() {
         compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(remoteState(), RemoteActions()) } }
-        listOf("OK", "Back", "Home", "Menu", "Mute or unmute", "Volume down", "Volume up").forEach {
+        listOf("OK", "Back", "Home", "Menu", "Mute or unmute", "Volume down", "Volume up", "Power", "Screen off").forEach {
             compose.onNodeWithContentDescription(it).assertExists()
         }
         // Play/Pause went: the D-pad's centre pauses a video.
@@ -1232,6 +1232,7 @@ class ScreenshotTest {
     @Test fun android14HasNoScreenOff() {
         val s = remoteState().let { st -> st.copy(devices = st.devices.map { if (it.id == st.selectedId) it.copy(android = "14") else it }) }
         compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(s, RemoteActions()) } }
+        compose.onNodeWithContentDescription(Copy.SCREEN_OFF.text()).assertDoesNotExist()
         compose.onNodeWithContentDescription(Copy.MORE.text()).performClick()
         compose.onNodeWithText(Copy.SCREEN_OFF.text()).assertDoesNotExist()
         compose.onNodeWithText(Copy.REMOTE_RESTART.text()).assertExists()

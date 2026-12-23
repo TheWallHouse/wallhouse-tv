@@ -21,6 +21,8 @@ enum class RemoteKey(val code: Int, val repeats: Boolean = false) {
     VOLUME_UP(24, repeats = true),
     VOLUME_DOWN(25, repeats = true),
     MUTE(164),
+    /** Sends the TV to sleep, or wakes one that still listens. */
+    POWER(26),
     /** Backspace in the focused text box. */
     DEL(67, repeats = true),
 }

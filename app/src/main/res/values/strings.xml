@@ -1156,6 +1156,7 @@
 
     <!-- RemoteScreen: key names are what TalkBack reads -->
     <string name="remote_mute">Mute or unmute</string>
+    <string name="remote_power">Power</string>
     <string name="remote_volume_up">Volume up</string>
     <string name="remote_volume_down">Volume down</string>
     <string name="remote_back">Back</string>

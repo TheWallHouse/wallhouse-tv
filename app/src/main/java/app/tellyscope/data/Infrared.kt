@@ -49,6 +49,7 @@ fun RemoteKey.infrared(): IrButton? = when (this) {
     RemoteKey.VOLUME_UP -> IrButton.VOLUME_UP
     RemoteKey.VOLUME_DOWN -> IrButton.VOLUME_DOWN
     RemoteKey.MUTE -> IrButton.MUTE
+    RemoteKey.POWER -> IrButton.POWER
     // Remotes split play and pause, or have neither, and backspace only exists while this app types.
     RemoteKey.PLAY_PAUSE, RemoteKey.DEL -> null
 }

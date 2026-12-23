@@ -976,6 +976,7 @@
     <string name="header_add_device_icon">Engadir un</string>
     <string name="header_add_device_label">Dispositivo</string>
     <string name="remote_mute">Silenciar ou activar o son</string>
+    <string name="remote_power">Acender ou apagar</string>
     <string name="remote_volume_up">Subir volume</string>
     <string name="remote_volume_down">Baixar volume</string>
     <string name="remote_back">Atrás</string>
