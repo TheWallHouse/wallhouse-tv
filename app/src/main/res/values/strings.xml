@@ -391,6 +391,9 @@
     <string name="copy_reboot_ignored">The TV didn\'t restart. Use its own remote or power button instead.</string>
     <!-- Lower case: shown after the TV's state -->
     <string name="copy_remote_offline_wake">works again once it reconnects</string>
+    <string name="copy_remote_infrared">Infrared</string>
+    <string name="copy_remote_infrared_aim">point the phone at the TV</string>
+    <string name="copy_infrared_failed">This phone\'s infrared emitter didn\'t send that key.</string>
     <string name="copy_type_hint">Select a text box on the TV, like a search box, then type here.</string>
     <string name="copy_backspace">Delete the last letter you typed on the TV</string>
     <string name="copy_screen_off">Screen off</string>
@@ -1153,6 +1156,7 @@
 
     <!-- RemoteScreen: key names are what TalkBack reads -->
     <string name="remote_mute">Mute or unmute</string>
+    <string name="remote_power">Power</string>
     <string name="remote_volume_up">Volume up</string>
     <string name="remote_volume_down">Volume down</string>
     <string name="remote_back">Back</string>
@@ -1316,6 +1320,9 @@
     <string name="scan_same_wifi">Keep your phone and TV on the same Wi-Fi.</string>
     <string name="scan_add_by_ip">Add by IP address</string>
     <string name="scan_cant_find">Can\'t find your TV?</string>
+    <string name="scan_remote_only">Remote only, by infrared</string>
+    <string name="scan_remote_only_text">No Wi-Fi and no debugging: this phone\'s infrared emitter stands in for the TV\'s remote. Pick who makes your TV.</string>
+    <string name="scan_remote_only_also">Also %1$s</string>
     <string name="scan_rescan">Rescan</string>
     <string name="scan_none_yet_in">No TV yet. Looking again in %1$d s</string>
     <!-- A TV with no network name -->

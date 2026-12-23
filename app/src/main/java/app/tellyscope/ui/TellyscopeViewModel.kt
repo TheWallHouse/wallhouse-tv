@@ -33,7 +33,11 @@ import app.tellyscope.data.DeviceState
 import app.tellyscope.data.Dock
 import app.tellyscope.data.Docked
 import app.tellyscope.data.HistoryEntry
+import app.tellyscope.data.IrEmitter
 import app.tellyscope.data.KeyHaptics
+import app.tellyscope.data.infrared
+import app.tellyscope.data.irRemoteName
+import app.tellyscope.ir.IrRemote
 import app.tellyscope.data.LauncherDownload
 import app.tellyscope.data.LauncherRelease
 import app.tellyscope.data.NetworkInfo
@@ -296,6 +300,8 @@ data class UiState(
     val devices: List<Device> = emptyList(),
     val selectedId: String? = null,
     val device: DeviceUi = DeviceUi(),
+    /** This phone has an infrared emitter. */
+    val irEmitter: Boolean = false,
     val query: String = "",
     /** When this state was made; it doesn't tick. Screens read the time with [clock]. */
     val now: Long = System.currentTimeMillis(),
@@ -331,6 +337,8 @@ data class UiState(
     /** The selected TV has a change since its History was last opened: ⋮ shows a dot. */
     val historyNew: Boolean get() = selectedId?.let { id -> device.history.any { it.at > (historySeen[id] ?: 0L) } } == true
     val selected: Device? get() = devices.firstOrNull { it.id == selectedId }
+    /** The network can't reach the selected TV, but this phone can speak to it the way its own remote does. */
+    val infrared: Boolean get() = irEmitter && selected?.let { it.state != DeviceState.Online && irRemoteName(it) != null } == true
 }
 
 /** An action that went through on [deviceId]; the snackbar offers its undo. */
@@ -389,6 +397,9 @@ const val STORE_POLL_MS = 3_000L
 /** An empty scan starts again after this long, unless Rescan is tapped first. */
 const val RESCAN_EVERY_MS = 10_000L
 
+/** The dark left after an infrared signal, so the next one starts about as late as a held key's on a real remote. */
+const val INFRARED_GAP_MS = 90L
+
 /** How often a connect waiting for Wi-Fi looks again. */
 const val WIFI_POLL_MS = 2_000L
 
@@ -418,9 +429,11 @@ class TellyscopeViewModel(
     private val appFacts: AppFacts = AppFacts("unknown", "unknown phone"),
     /** Projectivy from its developer's GitHub, for Fire OS. */
     private val launcherDownload: LauncherDownload? = null,
+    /** The phone's infrared emitter, where it has one: the remote for a TV the network can't reach. */
+    private val emitter: IrEmitter? = null,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(UiState(now = clock()))
+    private val _state = MutableStateFlow(UiState(now = clock(), irEmitter = emitter != null))
     val state: StateFlow<UiState> = _state.asStateFlow()
 
     /** The clock, every second. Apart from [state], so a tick redraws only what shows a time. */
@@ -446,6 +459,9 @@ class TellyscopeViewModel(
 
     /** Keys go out one at a time, in the order pressed. */
     private val keys = Mutex()
+
+    /** Each TV's own infrared remote, kept so its presses stay in order; null where the app ships none for it. */
+    private val irRemotes = mutableMapOf<String, IrRemote?>()
     /**
      * A volume tap is waiting for [keys]. Further taps while it waits are dropped rather than queued,
      * so a burst of taps can't keep a slow TV changing volume after the thumb stops.
@@ -842,6 +858,15 @@ class TellyscopeViewModel(
             _state.update { it.copy(devices = known, listSource = lists) }
             // Next TV, online ones first; none left means back to the scan screen.
             select((known.firstOrNull { it.state == DeviceState.Online } ?: known.firstOrNull())?.id)
+        }
+    }
+
+    /** The scan screen's remote-only choice: a TV that takes [remote] joins the list with no connection, and opens. */
+    fun addInfraredTv(remote: String) {
+        viewModelScope.launch {
+            val tv = source.addInfraredTv(remote) ?: return@launch
+            _state.update { it.copy(devices = source.known()) }
+            select(tv.id)
         }
     }
 
@@ -2023,6 +2048,7 @@ class TellyscopeViewModel(
      */
     suspend fun press(key: RemoteKey): Boolean {
         val id = _state.value.selectedId ?: return false
+        if (_state.value.infrared) return pressInfrared(id, key)
         val volume = key == RemoteKey.VOLUME_UP || key == RemoteKey.VOLUME_DOWN
         if (volume && !volumeWaiting.compareAndSet(false, true)) return true
         // Cleared once this tap has the lock, or here if it never gets it (the Remote closed while
@@ -2052,6 +2078,31 @@ class TellyscopeViewModel(
             }
         } finally {
             if (waiting) volumeWaiting.set(false)
+        }
+    }
+
+    /**
+     * [press] for a TV the network can't reach: the key goes out as light, the way the TV's own remote sends it.
+     * Nothing comes back, so true means sent, not taken; false is a key that TV's remote doesn't have.
+     */
+    private suspend fun pressInfrared(id: String, key: RemoteKey): Boolean {
+        val device = _state.value.selected ?: return false
+        val remote = irRemotes.getOrPut(id) { irRemoteName(device)?.let(IrRemote::bundled) }
+        val button = key.infrared() ?: return false
+        return keys.withLock {
+            val signal = remote?.press(button) ?: return@withLock false
+            try {
+                emitter?.send(signal) ?: return@withLock false
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // An emitter that can't make this carrier, or one another app is using.
+                _notice.value = Copy.INFRARED_FAILED
+                return@withLock false
+            }
+            // A TV reads signals that run into each other as one, or as none.
+            delay(INFRARED_GAP_MS)
+            true
         }
     }
 

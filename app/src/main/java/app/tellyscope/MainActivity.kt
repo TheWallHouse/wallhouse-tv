@@ -143,7 +143,11 @@ class MainActivity : ComponentActivity() {
                             factory = viewModelFactory {
                                 initializer {
                                     TellyscopeViewModel(
-                                        scenario?.let(::FakeDeviceSource) ?: AdbDeviceSource(applicationContext),
+                                        scenario?.let(::FakeDeviceSource)
+                                            ?: app.tellyscope.data.WithInfraredTvs(
+                                                AdbDeviceSource(applicationContext),
+                                                app.tellyscope.data.InfraredTvStore(File(filesDir, "infrared-tvs.tsv")),
+                                            ),
                                         AndroidPhoneStorage(applicationContext),
                                         updates = if (scenario != null) null else updateCheck(),
                                         folds = FoldBook(File(filesDir, "folds.properties")),
@@ -152,6 +156,7 @@ class MainActivity : ComponentActivity() {
                                         historySeen = SeenBook(File(filesDir, "history-seen.properties")),
                                         appFacts = AppFacts(installedVersion(), "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}"),
                                         launcherDownload = if (scenario != null) null else AndroidLauncherDownload(applicationContext),
+                                        emitter = if (scenario != null) null else app.tellyscope.data.irEmitter(applicationContext),
                                     )
                                 }
                             },
@@ -281,6 +286,8 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
             onCode = vm::codeChanged,
             onPair = vm::pair,
             onAddByIp = vm::addByIp,
+            remotes = if (state.irEmitter) app.tellyscope.data.BUNDLED_REMOTES else emptyList(),
+            onAddRemote = vm::addInfraredTv,
             onBack = if (adding) ({ adding = false }) else null,
             onOpenWifi = { context.openWifiSettings() },
             phoneKey = remember { Connector.fingerprint() },

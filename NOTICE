@@ -68,6 +68,12 @@ Mono Display, VT323, Silkscreen, Bebas Neue, JetBrains Mono, Share Tech Mono, Au
 app: the phone downloads the one picked, checks its SHA-256, and sends it to the TV.
 
 --------------------------------------------------------------------------------
+Flipper-IRDB — https://github.com/Lucaslhm/Flipper-IRDB
+License: CC0 1.0 Universal
+The infrared remotes in ir/src/main/resources/remotes/ are files of this
+database; each one's first comment names the file it came from.
+
+--------------------------------------------------------------------------------
 cleanyourtv — https://github.com/Gathin23/cleanyourtv
 License: MIT, Copyright (c) 2026 Gathin
 Debloat package lists are adapted from this project.

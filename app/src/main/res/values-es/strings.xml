@@ -319,6 +319,9 @@
     <string name="copy_reboot_refused">La TV no aceptó reiniciarse. Usa su propio control remoto o su botón de encendido.</string>
     <string name="copy_reboot_ignored">La TV no se reinició. Usa su propio control remoto o su botón de encendido.</string>
     <string name="copy_remote_offline_wake">vuelve a funcionar cuando se reconecte</string>
+    <string name="copy_remote_infrared">Infrarrojos</string>
+    <string name="copy_remote_infrared_aim">apunta el móvil a la TV</string>
+    <string name="copy_infrared_failed">El emisor de infrarrojos del móvil no envió esa tecla.</string>
     <string name="copy_type_hint">Selecciona un cuadro de texto en la TV, como uno de búsqueda, y escribe aquí.</string>
     <string name="copy_backspace">Borrar la última letra que escribiste en la TV</string>
     <string name="copy_screen_off">Pantalla apagada</string>
@@ -970,6 +973,7 @@
     <string name="header_add_device_icon">Añadir un</string>
     <string name="header_add_device_label">Dispositivo</string>
     <string name="remote_mute">Silenciar o activar sonido</string>
+    <string name="remote_power">Encender o apagar</string>
     <string name="remote_volume_up">Subir volumen</string>
     <string name="remote_volume_down">Bajar volumen</string>
     <string name="remote_back">Atrás</string>
@@ -1106,6 +1110,9 @@
     <string name="scan_same_wifi">Mantén el teléfono y la TV en la misma red Wi-Fi.</string>
     <string name="scan_add_by_ip">Añadir por dirección IP</string>
     <string name="scan_cant_find">¿No encuentras tu TV?</string>
+    <string name="scan_remote_only">Solo mando, por infrarrojos</string>
+    <string name="scan_remote_only_text">Sin Wi-Fi ni depuración: el emisor de infrarrojos del móvil hace de mando de la TV. Elige quién fabrica tu TV.</string>
+    <string name="scan_remote_only_also">También %1$s</string>
     <string name="scan_rescan">Volver a buscar</string>
     <string name="scan_none_yet_in">Aún no hay ninguna TV. Se volverá a buscar en %1$d s</string>
     <string name="scan_android_device">Dispositivo Android</string>

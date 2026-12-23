@@ -248,8 +248,10 @@ fun DeviceTabsScreen(
             snackbarHost = { SnackbarHost(snackbar) },
             // Each tab's main action as Material's extended FAB: the Remote on Overview, install on Apps, upload on Files.
             floatingActionButton = {
-                if (!offline) when (tab) {
-                    TvTab.Overview -> ExtendedFloatingActionButton(onClick = actions.remote, icon = { Icon(TileIcons.Remote, null) }, text = { Text(stringResource(R.string.tabs_remote)) })
+                val remote = @Composable { ExtendedFloatingActionButton(onClick = actions.remote, icon = { Icon(TileIcons.Remote, null) }, text = { Text(stringResource(R.string.tabs_remote)) }) }
+                // Infrared needs no connection, so its Remote stays within reach on a TV that is offline.
+                if (offline) { if (tab == TvTab.Overview && state.infrared) remote() } else when (tab) {
+                    TvTab.Overview -> remote()
                     TvTab.Apps -> ExtendedFloatingActionButton(onClick = actions.pickApp, icon = { Icon(Icons.Default.Add, null) }, text = { Text(stringResource(R.string.tabs_install_app)) })
                     TvTab.Files -> ExtendedFloatingActionButton(onClick = { actions.pickFile(ui.files.folder) }, icon = { Icon(TileIcons.Upload, null) }, text = { Text(stringResource(R.string.tabs_upload_files)) })
                     else -> {}

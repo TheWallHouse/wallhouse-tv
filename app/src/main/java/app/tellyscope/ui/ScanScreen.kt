@@ -59,6 +59,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.tellyscope.R
+import app.tellyscope.data.BundledRemote
 import app.tellyscope.data.ScanHit
 import app.tellyscope.ui.theme.SmallNumber
 import app.tellyscope.data.UiText
@@ -79,6 +80,9 @@ fun ScanScreen(
     onCode: (ScanHit, String) -> Unit,
     onPair: (ScanHit) -> Unit,
     onAddByIp: (String) -> UiText?,
+    /** The remotes this phone can stand in for over infrared; empty on a phone with no emitter. */
+    remotes: List<BundledRemote> = emptyList(),
+    onAddRemote: (String) -> Unit = {},
     onBack: (() -> Unit)? = null,
     onOpenWifi: () -> Unit = {},
     phoneKey: String? = null,
@@ -86,6 +90,7 @@ fun ScanScreen(
 ) {
     var adding by remember { mutableStateOf(false) }
     var help by remember { mutableStateOf(false) }
+    var remoteOnly by remember { mutableStateOf(false) }
     var brandName by rememberSaveable { mutableStateOf(brands.first().name) }
     val brand = brands.first { it.name == brandName }
     var step by rememberSaveable { mutableIntStateOf(if (scan.hits.isEmpty()) 0 else 2) }
@@ -122,7 +127,7 @@ fun ScanScreen(
         },
     ) { pad ->
         if (scan.offWifi) {
-            OffWifi(Modifier.padding(pad), onOpenWifi, onAddByIp = { adding = true })
+            OffWifi(Modifier.padding(pad), onOpenWifi, onAddByIp = { adding = true }, onRemoteOnly = if (remotes.isEmpty()) null else ({ remoteOnly = true }))
         } else Column(
             Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -156,9 +161,12 @@ fun ScanScreen(
                 }
                 TextButton(onClick = { help = true }) { Text(stringResource(R.string.scan_cant_find)) }
             }
+            // On its own line: the two above already fill a narrow phone.
+            if (remotes.isNotEmpty()) TextButton(onClick = { remoteOnly = true }) { Text(stringResource(R.string.scan_remote_only)) }
         }
     }
     if (help) HelpDialog(brand, onAddByIp = { adding = true }, onDismiss = { help = false })
+    if (remoteOnly) RemoteOnlyDialog(remotes, onPick = { remoteOnly = false; onAddRemote(it) }, onDismiss = { remoteOnly = false })
     if (adding) AddByIpDialog(
         subnet = scan.progress?.subnet,
         onDismiss = { adding = false },
@@ -257,7 +265,7 @@ private fun FoundTvs(scan: ScanUi, now: Long, onRescan: () -> Unit, onPick: (Sca
 
 /** Off Wi-Fi with no TV announcing itself: one way forward instead of an empty list. */
 @Composable
-private fun OffWifi(modifier: Modifier, onOpenWifi: () -> Unit, onAddByIp: () -> Unit) {
+private fun OffWifi(modifier: Modifier, onOpenWifi: () -> Unit, onAddByIp: () -> Unit, onRemoteOnly: (() -> Unit)?) {
     Column(
         modifier.fillMaxSize().padding(32.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
@@ -280,7 +288,41 @@ private fun OffWifi(modifier: Modifier, onOpenWifi: () -> Unit, onAddByIp: () ->
         Button(onClick = onOpenWifi) { Text(stringResource(R.string.scan_open_wifi)) }
         // VPNs and odd setups can still reach a TV by its address.
         TextButton(onClick = onAddByIp) { Text(stringResource(R.string.scan_add_by_ip)) }
+        // Infrared needs no network at all.
+        if (onRemoteOnly != null) TextButton(onClick = onRemoteOnly) { Text(stringResource(R.string.scan_remote_only)) }
     }
+}
+
+/** The remotes this phone can stand in for, each under whoever builds the TVs that take it. */
+@Composable
+private fun RemoteOnlyDialog(remotes: List<BundledRemote>, onPick: (String) -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.scan_remote_only)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.scan_remote_only_text))
+                for (remote in remotes) {
+                    Surface(
+                        onClick = { onPick(remote.name) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.large,
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                    ) {
+                        Column(Modifier.padding(16.dp)) {
+                            Text(remote.brands.first(), style = MaterialTheme.typography.titleMedium)
+                            val others = remote.brands.drop(1)
+                            if (others.isNotEmpty()) {
+                                Text(stringResource(R.string.scan_remote_only_also, others.joinToString(", ")), style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.scan_cancel)) } },
+    )
 }
 
 @Composable

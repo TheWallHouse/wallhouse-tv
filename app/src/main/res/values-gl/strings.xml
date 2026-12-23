@@ -320,6 +320,9 @@
     <string name="copy_reboot_refused">A TV non aceptou reiniciarse. Usa o seu propio control remoto ou o seu botón de acendido.</string>
     <string name="copy_reboot_ignored">A TV non se reiniciou. Usa o seu propio control remoto ou o seu botón de acendido.</string>
     <string name="copy_remote_offline_wake">volve funcionar cando se reconecte</string>
+    <string name="copy_remote_infrared">Infravermellos</string>
+    <string name="copy_remote_infrared_aim">apunta o móbil á TV</string>
+    <string name="copy_infrared_failed">O emisor de infravermellos do móbil non enviou esa tecla.</string>
     <string name="copy_type_hint">Selecciona un cadro de texto na TV, como un de busca, e escribe aquí.</string>
     <string name="copy_backspace">Borrar a última letra que escribiches na TV</string>
     <string name="copy_screen_off">Pantalla apagada</string>
@@ -973,6 +976,7 @@
     <string name="header_add_device_icon">Engadir un</string>
     <string name="header_add_device_label">Dispositivo</string>
     <string name="remote_mute">Silenciar ou activar o son</string>
+    <string name="remote_power">Acender ou apagar</string>
     <string name="remote_volume_up">Subir volume</string>
     <string name="remote_volume_down">Baixar volume</string>
     <string name="remote_back">Atrás</string>
@@ -1109,6 +1113,9 @@
     <string name="scan_same_wifi">Mantén o teléfono e a TV na mesma rede Wi-Fi.</string>
     <string name="scan_add_by_ip">Engadir por enderezo IP</string>
     <string name="scan_cant_find">Non atopas a túa TV?</string>
+    <string name="scan_remote_only">Só mando, por infravermellos</string>
+    <string name="scan_remote_only_text">Sen Wi-Fi nin depuración: o emisor de infravermellos do móbil fai de mando da TV. Escolle quen fabrica a túa TV.</string>
+    <string name="scan_remote_only_also">Tamén %1$s</string>
     <string name="scan_rescan">Buscar de novo</string>
     <string name="scan_none_yet_in">Aínda non hai ningunha TV. Buscarase de novo en %1$d s</string>
     <string name="scan_android_device">Dispositivo Android</string>
