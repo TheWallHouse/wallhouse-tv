@@ -177,6 +177,7 @@ androidComponents {
 
 dependencies {
     implementation(project(":adb"))
+    implementation(project(":ir"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

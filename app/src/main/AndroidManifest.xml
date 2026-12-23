@@ -7,6 +7,9 @@
     <!-- Android 17 blocks every connection to LAN addresses (and mDNS) for apps targeting 37
          without this runtime permission. The UI must request it before the first scan. -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <!-- The remote over infrared, on phones with an emitter; the app works the same without one. -->
+    <uses-permission android:name="android.permission.TRANSMIT_IR" />
+    <uses-feature android:name="android.hardware.consumerir" android:required="false" />
 
     <application
         android:allowBackup="false"
