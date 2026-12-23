@@ -27,6 +27,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -144,9 +146,6 @@ import app.tellyscope.data.AppInfo
 import app.tellyscope.data.DeviceState
 import app.tellyscope.data.Dock
 import app.tellyscope.data.Docked
-import app.tellyscope.ui.theme.hairline
-import app.tellyscope.ui.theme.spoken
-import app.tellyscope.ui.theme.titled
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -265,7 +264,6 @@ fun RemoteScreen(
     ModalBottomSheet(
         onDismissRequest = actions.back,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = MaterialTheme.colorScheme.surface,
     ) {
         // The sheet is its own window, so the text box's focus lives here, not in the screen's.
         val focus = LocalFocusManager.current
@@ -318,14 +316,15 @@ fun RemoteScreen(
                         }
                         // Up above down, like the rocker on the side of a real remote.
                         if (short) Column(Modifier.width(56.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            val (outer, inner) = 28.dp to 4.dp
                             val tall = Modifier.fillMaxWidth().height(72.dp)
                             KeySurface(
-                                RemoteKey.VOLUME_UP, stringResource(R.string.remote_volume_up), keys, actions.press, RectangleShape,
-                                Color.Transparent, tall, hairline(),
+                                RemoteKey.VOLUME_UP, stringResource(R.string.remote_volume_up), keys, actions.press, RoundedCornerShape(outer, outer, inner, inner),
+                                MaterialTheme.colorScheme.secondaryContainer, tall,
                             ) { Icon(RemoteIcons.VolumeUp, null) }
                             KeySurface(
-                                RemoteKey.VOLUME_DOWN, stringResource(R.string.remote_volume_down), keys, actions.press, RectangleShape,
-                                Color.Transparent, tall, hairline(),
+                                RemoteKey.VOLUME_DOWN, stringResource(R.string.remote_volume_down), keys, actions.press, RoundedCornerShape(inner, inner, outer, outer),
+                                MaterialTheme.colorScheme.secondaryContainer, tall,
                             ) { Icon(RemoteIcons.VolumeDown, null) }
                         }
                     }
@@ -344,13 +343,14 @@ fun RemoteScreen(
                         RoundKey(RemoteKey.MUTE, stringResource(R.string.remote_mute), keys, actions.press) { Icon(RemoteIcons.VolumeOff, null) }
                         // One split pill: two halves of the same key, so the gap stays narrow.
                         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            val (outer, inner) = 32.dp to 4.dp
                             KeySurface(
-                                RemoteKey.VOLUME_DOWN, stringResource(R.string.remote_volume_down), keys, actions.press, RectangleShape,
-                                Color.Transparent, Modifier.weight(1f).height(64.dp), hairline(),
+                                RemoteKey.VOLUME_DOWN, stringResource(R.string.remote_volume_down), keys, actions.press, RoundedCornerShape(outer, inner, inner, outer),
+                                MaterialTheme.colorScheme.secondaryContainer, Modifier.weight(1f).height(64.dp),
                             ) { Icon(RemoteIcons.VolumeDown, null) }
                             KeySurface(
-                                RemoteKey.VOLUME_UP, stringResource(R.string.remote_volume_up), keys, actions.press, RectangleShape,
-                                Color.Transparent, Modifier.weight(1f).height(64.dp), hairline(),
+                                RemoteKey.VOLUME_UP, stringResource(R.string.remote_volume_up), keys, actions.press, RoundedCornerShape(inner, outer, outer, inner),
+                                MaterialTheme.colorScheme.secondaryContainer, Modifier.weight(1f).height(64.dp),
                             ) { Icon(RemoteIcons.VolumeUp, null) }
                         }
                     }
@@ -389,7 +389,7 @@ private fun RemoteHeader(state: UiState, device: Device, restart: Restart?, scre
         Cookie(device, 48.dp)
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
-            Text(titled(name(device)), Modifier.spoken(name(device)), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(name(device), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             when {
                 restart != null -> RestartStatus(late = restart.phase(state.clock()) != Restart.Phase.Waiting, onClick = onRestartTap)
                 screenOff -> StateLine(Copy.SCREEN_OFF.resolve(), Copy.SCREEN_OFF_WAKE.resolve())
@@ -427,25 +427,25 @@ private fun StateLine(what: String, then: String) {
 private fun DPad(enabled: Boolean, press: suspend (RemoteKey) -> Boolean, size: Dp = DPAD_MAX) {
     // Every part keeps its share of the full-size pad, so a smaller pad is the same pad, scaled.
     val scale = size / DPAD_MAX
-    Surface(Modifier.size(size), shape = RectangleShape, color = Color.Transparent, border = hairline()) {
+    Surface(Modifier.size(size), shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         Box {
             val arrow = Modifier.size(80.dp * scale)
             val glyph = Modifier.size(40.dp * scale)
             val tint = MaterialTheme.colorScheme.onSurface
-            KeySurface(RemoteKey.UP, stringResource(R.string.remote_up), enabled, press, RectangleShape, Color.Transparent, arrow.align(Alignment.TopCenter)) {
+            KeySurface(RemoteKey.UP, stringResource(R.string.remote_up), enabled, press, CircleShape, Color.Transparent, arrow.align(Alignment.TopCenter)) {
                 Icon(Icons.Default.KeyboardArrowUp, null, glyph, tint = tint)
             }
-            KeySurface(RemoteKey.DOWN, stringResource(R.string.remote_down), enabled, press, RectangleShape, Color.Transparent, arrow.align(Alignment.BottomCenter)) {
+            KeySurface(RemoteKey.DOWN, stringResource(R.string.remote_down), enabled, press, CircleShape, Color.Transparent, arrow.align(Alignment.BottomCenter)) {
                 Icon(Icons.Default.KeyboardArrowDown, null, glyph, tint = tint)
             }
-            KeySurface(RemoteKey.LEFT, stringResource(R.string.remote_left), enabled, press, RectangleShape, Color.Transparent, arrow.align(Alignment.CenterStart)) {
+            KeySurface(RemoteKey.LEFT, stringResource(R.string.remote_left), enabled, press, CircleShape, Color.Transparent, arrow.align(Alignment.CenterStart)) {
                 Icon(Icons.Default.KeyboardArrowLeft, null, glyph, tint = tint)
             }
-            KeySurface(RemoteKey.RIGHT, stringResource(R.string.remote_right), enabled, press, RectangleShape, Color.Transparent, arrow.align(Alignment.CenterEnd)) {
+            KeySurface(RemoteKey.RIGHT, stringResource(R.string.remote_right), enabled, press, CircleShape, Color.Transparent, arrow.align(Alignment.CenterEnd)) {
                 Icon(Icons.Default.KeyboardArrowRight, null, glyph, tint = tint)
             }
             KeySurface(
-                RemoteKey.OK, stringResource(R.string.remote_ok), enabled, press, RectangleShape, MaterialTheme.colorScheme.primary,
+                RemoteKey.OK, stringResource(R.string.remote_ok), enabled, press, CircleShape, MaterialTheme.colorScheme.primary,
                 Modifier.size(112.dp * scale).align(Alignment.Center),
             ) {}
         }
@@ -462,7 +462,7 @@ private fun RoundKey(
     modifier: Modifier = Modifier,
     size: Dp = 64.dp,
     icon: @Composable () -> Unit,
-) = KeySurface(key, label, enabled, press, RectangleShape, Color.Transparent, modifier.size(size), hairline(), icon)
+) = KeySurface(key, label, enabled, press, CircleShape, MaterialTheme.colorScheme.secondaryContainer, modifier.size(size), icon)
 
 /** Turns the TV's picture off, or back on; lit while it is off. No [RemoteKey]: a TV's own remote has no such key. */
 @Composable
@@ -477,10 +477,9 @@ private fun ScreenKey(off: Boolean, enabled: Boolean, set: (Boolean) -> Unit) {
             set(!off)
         },
         enabled = enabled,
-        shape = RectangleShape,
-        color = if (off) c.primary else Color.Transparent,
-        contentColor = if (off) c.onPrimary else c.onSurface,
-        border = if (off) null else hairline(),
+        shape = CircleShape,
+        color = if (off) c.primary else c.secondaryContainer,
+        contentColor = if (off) c.onPrimary else c.onSecondaryContainer,
         modifier = Modifier.size(48.dp).alpha(if (enabled) 1f else 0.38f).semantics { contentDescription = label },
     ) {
         Box(contentAlignment = Alignment.Center) { Icon(RemoteIcons.TvOff, null) }
@@ -503,7 +502,6 @@ private fun KeySurface(
     shape: Shape,
     color: Color,
     modifier: Modifier = Modifier,
-    border: BorderStroke? = null,
     content: @Composable () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -513,10 +511,9 @@ private fun KeySurface(
     Surface(
         shape = shape,
         color = color,
-        border = border,
         modifier = modifier
             .clip(shape)
-            .indication(interactions, ripple(color = MaterialTheme.colorScheme.tertiary))
+            .indication(interactions, ripple())
             .semantics {
                 role = Role.Button
                 contentDescription = label
@@ -575,7 +572,7 @@ private fun Keyboard(
                 // the field above is the unsent draft, which the phone's keyboard edits.
                 KeySurface(
                     RemoteKey.DEL, Copy.BACKSPACE.resolve(), enabled, press,
-                    RectangleShape, Color.Transparent, Modifier.size(48.dp),
+                    CircleShape, Color.Transparent, Modifier.size(48.dp),
                 ) { Icon(RemoteIcons.Backspace, null, tint = LocalContentColor.current.copy(alpha = if (enabled) 1f else 0.38f)) }
                 IconButton(onClick = ::send, enabled = enabled && text.isNotEmpty()) {
                     Icon(Icons.AutoMirrored.Filled.Send, contentDescription = stringResource(R.string.remote_send))
@@ -801,7 +798,7 @@ private fun AddButtons(enabled: Boolean, onClick: () -> Unit, modifier: Modifier
     Surface(
         onClick = onClick,
         enabled = enabled,
-        shape = RectangleShape,
+        shape = CircleShape,
         color = Color.Transparent,
         border = BorderStroke(1.dp, c.outline),
         modifier = modifier.fillMaxHeight(),
@@ -822,7 +819,7 @@ private fun AddButtons(enabled: Boolean, onClick: () -> Unit, modifier: Modifier
 private fun ServicePill(s: StreamingService, modifier: Modifier = Modifier, interactions: InteractionSource? = null) {
     val c = MaterialTheme.colorScheme
     val dark = c.surface.luminance() < 0.5f
-    val look = RemoteButtons.look(s, c.surface.toArgb().toLong() and 0xFFFFFFFF, dark)
+    val look = RemoteButtons.look(s, c.surfaceContainerLow.toArgb().toLong() and 0xFFFFFFFF, dark)
     // The name stands in until the logo is downloaded, or for good when it can't be.
     val logo = produceState<ImageBitmap?>(null, s.logo) {
         value = SharedLists.logo(s.logo)?.let(Png::decode)?.asImageBitmap()
@@ -830,9 +827,9 @@ private fun ServicePill(s: StreamingService, modifier: Modifier = Modifier, inte
     val fill = look.fill2?.let { Brush.linearGradient(listOf(Color(look.fill), Color(it))) } ?: SolidColor(Color(look.fill))
     Box(
         modifier
-            .clip(RectangleShape)
+            .clip(CircleShape)
             .background(fill)
-            .then(if (look.outline) Modifier.border(1.dp, c.outline, RectangleShape) else Modifier)
+            .then(if (look.outline) Modifier.border(1.dp, c.outline, CircleShape) else Modifier)
             .then(if (interactions != null) Modifier.indication(interactions, ripple()) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
