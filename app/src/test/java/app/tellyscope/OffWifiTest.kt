@@ -61,8 +61,17 @@ class OffWifiTest {
 
     private val tv = ScanHit("192.0.2.7", 37211, ScanKind.Wireless, "chromecast", "Google")
 
-    private fun show(scan: ScanUi, onOpenWifi: () -> Unit = {}) = compose.setContent {
-        ScanScreen(scan, 0L, {}, {}, { _, _ -> }, {}, { null }, onOpenWifi = onOpenWifi)
+    private fun show(scan: ScanUi, onOpenVpn: () -> Unit = {}, onOpenWifi: () -> Unit = {}) = compose.setContent {
+        ScanScreen(scan, 0L, {}, {}, { _, _ -> }, {}, { null }, onOpenWifi = onOpenWifi, onOpenVpn = onOpenVpn)
+    }
+
+    @Test fun behindAVpnItSaysSoAndOpensItsSettings() {
+        var opened = false
+        show(ScanUi(noLan = true, vpn = true), onOpenVpn = { opened = true })
+        compose.onNodeWithText("A VPN is on in this phone").assertIsDisplayed()
+        compose.onNodeWithText("This phone isn't on Wi-Fi").assertDoesNotExist()
+        compose.onNodeWithText("Open VPN settings").performClick()
+        assertTrue(opened)
     }
 
     @Test fun noLanShowsTheWifiPrompt() {

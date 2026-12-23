@@ -109,6 +109,8 @@ data class ScanUi(
     val progress: ScanProgress? = null,
     /** Not on Wi-Fi or Ethernet, so there was no sweep. */
     val noLan: Boolean = false,
+    /** With [noLan]: a VPN is why, not a phone that is off Wi-Fi. */
+    val vpn: Boolean = false,
     val hits: List<ScanHit> = emptyList(),
     val rows: Map<String, RowState> = emptyMap(),
     /** Nothing found yet: when the next scan starts by itself. Null while a scan runs or once a TV turns up. */
@@ -596,7 +598,7 @@ class TellyscopeViewModel(
             // The retry stays in this job, as rescan() from here would see it still active.
             val done = { _state.value.let { it.scan.hits.isNotEmpty() || (it.selected != null && !addingTv) } }
             while (true) {
-                _state.update { it.copy(scan = it.scan.copy(scanning = true, noLan = false)) }
+                _state.update { it.copy(scan = it.scan.copy(scanning = true, noLan = false, vpn = false)) }
                 source.scan().collect { e ->
                     when (e) {
                         is ScanEvent.Progress -> _state.update { it.copy(scan = it.scan.copy(progress = e.progress)) }
@@ -608,7 +610,7 @@ class TellyscopeViewModel(
                                 rows = s.scan.rows + (e.hit.ip to RowState.Found),
                             ))
                         }
-                        ScanEvent.NoLan -> _state.update { it.copy(scan = it.scan.copy(noLan = true)) }
+                        ScanEvent.NoLan -> source.onVpn().let { vpn -> _state.update { it.copy(scan = it.scan.copy(noLan = true, vpn = vpn)) } }
                         ScanEvent.Done -> Unit
                     }
                 }

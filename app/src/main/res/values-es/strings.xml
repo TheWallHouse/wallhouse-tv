@@ -1125,6 +1125,9 @@
     <string name="scan_again">Volver a buscar</string>
     <string name="scan_off_wifi_title">Este teléfono no está conectado a Wi-Fi</string>
     <string name="scan_off_wifi_text">Conéctate a la misma red Wi-Fi que tu TV. WallHouse TV la buscará de nuevo en cuanto te conectes.</string>
+    <string name="scan_vpn_title">Hay una VPN activa en este teléfono</string>
+    <string name="scan_vpn_text">Con la VPN activa, WallHouse TV no busca TV en tu red Wi-Fi. Desactívala, o añade tu TV por su dirección IP.</string>
+    <string name="scan_open_vpn">Abrir ajustes de VPN</string>
     <string name="scan_open_wifi">Abrir ajustes de Wi-Fi</string>
     <string name="scan_ip_hint">Búscala en la TV en Ajustes → Red → tu red Wi-Fi.</string>
     <string name="scan_subnet">Tu red Wi-Fi: %1$s</string>

@@ -1336,6 +1336,9 @@
     <string name="scan_again">Scan again</string>
     <string name="scan_off_wifi_title">This phone isn\'t on Wi-Fi</string>
     <string name="scan_off_wifi_text">Join the same Wi-Fi as your TV. WallHouse TV looks for it again as soon as you\'re on.</string>
+    <string name="scan_vpn_title">A VPN is on in this phone</string>
+    <string name="scan_vpn_text">While the VPN is on, WallHouse TV doesn\'t look for TVs on your Wi-Fi. Turn it off, or add your TV by its IP address.</string>
+    <string name="scan_open_vpn">Open VPN settings</string>
     <string name="scan_open_wifi">Open Wi-Fi settings</string>
     <string name="scan_ip_hint">Find it on the TV under Settings → Network → your Wi-Fi.</string>
     <!-- %1$s is the phone's address range, in CIDR form -->

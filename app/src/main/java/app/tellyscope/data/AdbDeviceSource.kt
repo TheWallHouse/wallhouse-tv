@@ -277,6 +277,11 @@ class AdbDeviceSource(context: Context) : DeviceSource {
         }
     }
 
+    override fun onVpn(): Boolean {
+        val cm = appContext.getSystemService(ConnectivityManager::class.java) ?: return false
+        return cm.getNetworkCapabilities(cm.activeNetwork ?: return false)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true
+    }
+
     override fun lanUp(): Flow<Unit> = callbackFlow {
         val cm = appContext.getSystemService(ConnectivityManager::class.java) ?: run { close(); return@callbackFlow }
         val callback = object : ConnectivityManager.NetworkCallback() {

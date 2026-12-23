@@ -86,6 +86,7 @@ fun ScanScreen(
     onAddRemote: (String) -> Unit = {},
     onBack: (() -> Unit)? = null,
     onOpenWifi: () -> Unit = {},
+    onOpenVpn: () -> Unit = {},
     phoneKey: String? = null,
     onLeave: (ScanHit) -> Unit = {},
 ) {
@@ -128,7 +129,7 @@ fun ScanScreen(
         },
     ) { pad ->
         if (scan.offWifi) {
-            OffWifi(Modifier.padding(pad), onOpenWifi, onAddByIp = { adding = true }, onRemoteOnly = if (remotes.isEmpty()) null else ({ remoteOnly = true }))
+            OffWifi(Modifier.padding(pad), scan.vpn, if (scan.vpn) onOpenVpn else onOpenWifi, onAddByIp = { adding = true }, onRemoteOnly = if (remotes.isEmpty()) null else ({ remoteOnly = true }))
         } else Column(
             Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -266,7 +267,7 @@ private fun FoundTvs(scan: ScanUi, now: Long, onRescan: () -> Unit, onPick: (Sca
 
 /** Off Wi-Fi with no TV announcing itself: one way forward instead of an empty list. */
 @Composable
-private fun OffWifi(modifier: Modifier, onOpenWifi: () -> Unit, onAddByIp: () -> Unit, onRemoteOnly: (() -> Unit)?) {
+private fun OffWifi(modifier: Modifier, vpn: Boolean, onOpenSettings: () -> Unit, onAddByIp: () -> Unit, onRemoteOnly: (() -> Unit)?) {
     Column(
         modifier.fillMaxSize().padding(32.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
@@ -278,15 +279,16 @@ private fun OffWifi(modifier: Modifier, onOpenWifi: () -> Unit, onAddByIp: () ->
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text(stringResource(R.string.scan_off_wifi_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        // Behind a VPN the phone is on Wi-Fi, and saying it isn't sends the user to the wrong setting.
+        Text(stringResource(if (vpn) R.string.scan_vpn_title else R.string.scan_off_wifi_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         Text(
-            stringResource(R.string.scan_off_wifi_text),
+            stringResource(if (vpn) R.string.scan_vpn_text else R.string.scan_off_wifi_text),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(4.dp))
-        Button(onClick = onOpenWifi) { Text(stringResource(R.string.scan_open_wifi)) }
+        Button(onClick = onOpenSettings) { Text(stringResource(if (vpn) R.string.scan_open_vpn else R.string.scan_open_wifi)) }
         // VPNs and odd setups can still reach a TV by its address.
         TextButton(onClick = onAddByIp) { Text(stringResource(R.string.scan_add_by_ip)) }
         // Infrared needs no network at all.

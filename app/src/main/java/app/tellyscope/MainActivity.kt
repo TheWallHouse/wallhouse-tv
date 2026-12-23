@@ -290,6 +290,7 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
             onAddRemote = vm::addInfraredTv,
             onBack = if (adding) ({ adding = false }) else null,
             onOpenWifi = { context.openWifiSettings() },
+            onOpenVpn = { runCatching { context.startActivity(Intent(Settings.ACTION_VPN_SETTINGS)) } },
             phoneKey = remember { Connector.fingerprint() },
             onLeave = vm::leaveConnect,
         )

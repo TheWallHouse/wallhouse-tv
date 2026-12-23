@@ -36,6 +36,9 @@ interface DeviceSource {
     /** Whether the phone is on Wi-Fi or Ethernet right now, VPN or not. */
     fun onLan(): Boolean = true
 
+    /** A VPN carries this phone's traffic: why a scan finds no network to sweep while Wi-Fi is on. */
+    fun onVpn(): Boolean = false
+
     /** Classic connect. Suspends while the TV shows the Allow prompt; the caller owns the timeout. */
     suspend fun connect(hit: ScanHit): ConnectResult
 
