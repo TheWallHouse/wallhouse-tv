@@ -393,6 +393,8 @@
     <string name="copy_remote_offline_wake">works again once it reconnects</string>
     <string name="copy_remote_infrared">Infrared</string>
     <string name="copy_remote_infrared_aim">point the phone at the TV</string>
+    <string name="copy_remote_use_infrared">Use infrared</string>
+    <string name="copy_remote_use_network">Use the network</string>
     <string name="copy_infrared_failed">This phone\'s infrared emitter didn\'t send that key.</string>
     <string name="copy_type_hint">Select a text box on the TV, like a search box, then type here.</string>
     <string name="copy_backspace">Delete the last letter you typed on the TV</string>

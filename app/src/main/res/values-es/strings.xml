@@ -321,6 +321,8 @@
     <string name="copy_remote_offline_wake">vuelve a funcionar cuando se reconecte</string>
     <string name="copy_remote_infrared">Infrarrojos</string>
     <string name="copy_remote_infrared_aim">apunta el móvil a la TV</string>
+    <string name="copy_remote_use_infrared">Usar infrarrojos</string>
+    <string name="copy_remote_use_network">Usar la red</string>
     <string name="copy_infrared_failed">El emisor de infrarrojos del móvil no envió esa tecla.</string>
     <string name="copy_type_hint">Selecciona un cuadro de texto en la TV, como uno de búsqueda, y escribe aquí.</string>
     <string name="copy_backspace">Borrar la última letra que escribiste en la TV</string>

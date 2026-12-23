@@ -603,6 +603,8 @@ object Copy {
     val REMOTE_OFFLINE_WAKE = UiText(R.string.copy_remote_offline_wake)
     val REMOTE_INFRARED = UiText(R.string.copy_remote_infrared)
     val REMOTE_INFRARED_AIM = UiText(R.string.copy_remote_infrared_aim)
+    val REMOTE_USE_INFRARED = UiText(R.string.copy_remote_use_infrared)
+    val REMOTE_USE_NETWORK = UiText(R.string.copy_remote_use_network)
     val INFRARED_FAILED = UiText(R.string.copy_infrared_failed)
     val TYPE_HINT = UiText(R.string.copy_type_hint)
     val BACKSPACE = UiText(R.string.copy_backspace)

@@ -104,6 +104,20 @@ class InfraredRemoteTest {
         assertEquals(2, lit.size)
     }
 
+    @Test fun aTvOnTheNetworkTakesLightWhenAskedTo() {
+        val tv = OneTv(DeviceState.Online, brand = "Telefunken")
+        start(tv)
+        vm.setInfrared(true)
+        assertTrue(vm.state.value.infrared)
+        assertTrue(press(RemoteKey.UP))
+        assertEquals(emptyList<RemoteKey>(), tv.sent)
+        assertEquals(1, lit.size)
+        vm.setInfrared(false)
+        assertTrue(press(RemoteKey.UP))
+        assertEquals(listOf(RemoteKey.UP), tv.sent)
+        assertEquals(1, lit.size)
+    }
+
     @Test fun aTvOnTheNetworkKeepsToIt() {
         val tv = OneTv(DeviceState.Online, brand = "Telefunken")
         start(tv)

@@ -12,6 +12,7 @@ Para retomar con Claude: abre Claude Code en esta carpeta y dile que lea `PENDIE
   - Mando por infrarrojos desde el móvil (módulo `:ir`, RC5 y NEC, mando de las teles Vestel).
   - Añadir una tele "solo mando", con su propia página.
   - Botón de apagar y botón de apagar pantalla en el mando.
+  - Cambio manual entre red e infrarrojos, en el menú ⋮ del mando.
   - Estilo WallHouse (`app/src/main/java/app/tellyscope/ui/theme/WallHouse.kt`): negro, blanco, un rojo,
     esquinas rectas, tipografía condensada, títulos en mayúsculas con el punto rojo.
   - Aviso propio cuando la búsqueda no encuentra red por culpa de una VPN.
@@ -62,6 +63,8 @@ Nada de esto se ha probado contra una tele real. La app de pruebas es "WallHouse
       Techwood (`BUNDLED_REMOTES` en `app/src/main/java/app/tellyscope/data/Infrared.kt`). Si declara otra,
       añadirla ahí.
 - [ ] Con la tele conectada, apagarle la Wi-Fi o la depuración: el mando debe pasar solo a "Infrarrojos".
+- [ ] Con la tele conectada, menú ⋮ del mando → "Usar infrarrojos": la cabecera debe decir "Infrarrojos" y
+      las teclas deben seguir moviendo la tele. "Usar la red" lo deshace.
 - [ ] Botón de apagar por red.
 - [ ] Botón de apagar pantalla: que se vaya la imagen, que el sonido siga y que cualquier tecla la devuelva.
 - [ ] Botones de streaming del mando: editarlos manteniendo pulsado uno y abrir una app.
@@ -84,7 +87,6 @@ Nada de esto se ha probado contra una tele real. La app de pruebas es "WallHouse
 
 ### Mando
 
-- Interruptor manual entre red e infrarrojos (hoy el cambio es solo automático).
 - Más teclas del mando Vestel: números, canal +/−, fuente. El archivo ya trae 47 y se usan 12.
 - Más marcas y protocolos (Samsung, Sony, RC6…), desde Flipper-IRDB, que es CC0.
 - Brillo desde el mando, según salga la lectura de arriba.

@@ -304,6 +304,8 @@ data class UiState(
     val device: DeviceUi = DeviceUi(),
     /** This phone has an infrared emitter. */
     val irEmitter: Boolean = false,
+    /** TVs whose Remote the user turned to infrared while the network can reach them, by id. */
+    val infraredChosen: Set<String> = emptySet(),
     val query: String = "",
     /** When this state was made; it doesn't tick. Screens read the time with [clock]. */
     val now: Long = System.currentTimeMillis(),
@@ -339,8 +341,10 @@ data class UiState(
     /** The selected TV has a change since its History was last opened: ⋮ shows a dot. */
     val historyNew: Boolean get() = selectedId?.let { id -> device.history.any { it.at > (historySeen[id] ?: 0L) } } == true
     val selected: Device? get() = devices.firstOrNull { it.id == selectedId }
-    /** The network can't reach the selected TV, but this phone can speak to it the way its own remote does. */
-    val infrared: Boolean get() = irEmitter && selected?.let { it.state != DeviceState.Online && irRemoteName(it) != null } == true
+    /** This phone can speak to the selected TV the way its own remote does: it has the emitter and that TV's codes. */
+    val infraredAvailable: Boolean get() = irEmitter && selected?.let { irRemoteName(it) != null } == true
+    /** The Remote's keys go out as light: the network can't reach the selected TV, or the user chose it. */
+    val infrared: Boolean get() = infraredAvailable && selected?.let { it.state != DeviceState.Online || it.id in infraredChosen } == true
 }
 
 /** An action that went through on [deviceId]; the snackbar offers its undo. */
@@ -2106,6 +2110,12 @@ class TellyscopeViewModel(
             delay(INFRARED_GAP_MS)
             true
         }
+    }
+
+    /** Sends the selected TV's Remote as infrared, or back over the network that can also reach it. */
+    fun setInfrared(on: Boolean) {
+        val id = _state.value.selectedId ?: return
+        _state.update { it.copy(infraredChosen = if (on) it.infraredChosen + id else it.infraredChosen - id) }
     }
 
     /** Turns the TV's picture off, or back on. The TV stays connected either way. */

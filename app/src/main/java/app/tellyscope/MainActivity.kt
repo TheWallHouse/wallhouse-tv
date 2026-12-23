@@ -499,6 +499,7 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
                     launch = vm::launch,
                     setDock = vm::setDock,
                     screenOff = vm::setScreenOff,
+                    infrared = vm::setInfrared,
                     screenOffTipSeen = vm::screenOffTipSeen,
                 ),
             )

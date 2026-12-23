@@ -177,6 +177,8 @@ data class RemoteActions(
     val setDock: (List<Docked>) -> Unit = {},
     /** Turns the TV's picture off (true) or back on (false). */
     val screenOff: (Boolean) -> Unit = {},
+    /** Sends the keys as infrared (true) or over the network (false), on a TV both can reach. */
+    val infrared: (Boolean) -> Unit = {},
     /** The first-visit tip on Screen off was shown. */
     val screenOffTipSeen: () -> Unit = {},
 )
@@ -297,7 +299,11 @@ fun RemoteScreen(
                             Icon(RemoteIcons.Power, null, tint = MaterialTheme.colorScheme.error)
                         }
                     }
-                    HeaderMenu(screenControl, screenOff, live, showTip = state.screenOffTip, actions, onRestart = { confirmReboot = true }, onButtons = { editing = true })
+                    HeaderMenu(
+                        screenControl, screenOff, live, showTip = state.screenOffTip, actions, onRestart = { confirmReboot = true }, onButtons = { editing = true },
+                        // A choice only where there is one: the network reaches this TV, and so does this phone's light.
+                        toInfrared = (!infrared).takeIf { live && state.infraredAvailable },
+                    )
                 }
                 CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) { Column(
                     Modifier.weight(1f).alpha(if (keys) 1f else 0.38f),
@@ -669,7 +675,7 @@ private fun StatusShape(icon: ImageVector, container: Color, content: Color) {
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HeaderMenu(screenControl: Boolean, off: Boolean, live: Boolean, showTip: Boolean, actions: RemoteActions, onRestart: () -> Unit, onButtons: () -> Unit) {
+private fun HeaderMenu(screenControl: Boolean, off: Boolean, live: Boolean, showTip: Boolean, actions: RemoteActions, onRestart: () -> Unit, onButtons: () -> Unit, toInfrared: Boolean? = null) {
     var open by remember { mutableStateOf(false) }
     val tip = rememberTooltipState(isPersistent = true)
     LaunchedEffect(showTip, screenControl) {
@@ -715,6 +721,11 @@ private fun HeaderMenu(screenControl: Boolean, off: Boolean, live: Boolean, show
                 leadingIcon = { Icon(RemoteIcons.RestartAlt, null) },
                 enabled = live,
                 onClick = { open = false; onRestart() },
+            )
+            if (toInfrared != null) DropdownMenuItem(
+                text = { Text((if (toInfrared) Copy.REMOTE_USE_INFRARED else Copy.REMOTE_USE_NETWORK).resolve()) },
+                leadingIcon = { Icon(Icons.AutoMirrored.Filled.Send, null) },
+                onClick = { open = false; actions.infrared(toInfrared) },
             )
             HorizontalDivider(Modifier.padding(vertical = 4.dp))
             DropdownMenuItem(
